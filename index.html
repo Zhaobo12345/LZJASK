@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LZJPro 数字化平台综合门户</title>
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for premium typography pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              500: '#0066cc',
+              600: '#0052a3',
+              900: '#0c2340',
+            },
+            slate: {
+              850: '#151e2e',
+              950: '#0a0f1d'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Premium scrollbar styles */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.3);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.5);
+    }
+    .phone-notch {
+      position: relative;
+    }
+    .phone-notch::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 22px;
+      background: #000;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      z-index: 50;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 0.4; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .pulsing-alert-ring {
+      animation: pulse-ring 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-[#080c16] text-slate-100 font-sans min-h-screen overflow-x-hidden antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- ==================== 1. UNIFIED GATEWAY VIEW (综合门户登录网关) ==================== -->
+  <div id="gateway-view" class="min-h-screen w-full flex flex-col justify-between p-6 md:p-12 relative overflow-hidden bg-radial-at-t from-slate-900 via-[#070b14] to-[#04060b]">
+    <!-- Ambient glowing backgrounds -->
+    <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[45%] h-[45%] bg-amber-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <!-- Header info -->
+    <header class="flex flex-col sm:flex-row items-center justify-between gap-4 w-full max-w-7xl mx-auto z-10">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 bg-gradient-to-tr from-brand-600 to-cyan-400 rounded-xl flex items-center justify-center shadow-lg shadow-brand-500/20">
+          <span class="font-display font-bold text-white tracking-wider text-lg">L</span>
+        </div>
+        <div>
+          <h1 class="font-display font-medium text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">LZJPro</h1>
+          <p class="text-[10px] text-slate-400 uppercase font-mono tracking-widest leading-none">Security Trust Core</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 px-3 py-1 bg-slate-800/40 border border-slate-700/50 rounded-full text-xs text-slate-400 font-mono">
+        <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Platform Connection Secure</span>
+      </div>
+    </header>
+
+    <!-- Main Gateway Cards -->
+    <main class="w-full max-w-6xl mx-auto my-auto py-12 z-10">
+      <div class="text-center mb-12">
+        <h2 class="font-display font-semibold text-3xl md:text-5xl text-white tracking-tight leading-tight">
+          LZJPro 数字化平台综合门户
+        </h2>
+        <p class="text-slate-400 mt-3 text-sm md:text-base max-w-xl mx-auto font-light leading-relaxed">
+          数字化全周期交付托管、合规审计、风险防控与人工坐席管理中枢
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <!-- LEFT: USER CLIENT PORTAL (APP Mode) -->
+        <div id="btn-enter-user" class="group relative bg-[#0e1626]/80 hover:bg-[#121c32]/90 border border-slate-800 hover:border-cyan-500/50 rounded-3xl p-8 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer shadow-xl hover:shadow-cyan-950/20 flex flex-col justify-between">
+          <div class="absolute inset-0 bg-gradient-to-b from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-3xl"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="h-12 w-12 rounded-2xl bg-cyan-950/85 border border-cyan-800/40 flex items-center justify-center text-cyan-400">
+                <i class="fa-solid fa-mobile-screen-button text-2xl"></i>
+              </div>
+              <span class="text-[10px] font-mono bg-cyan-950 text-cyan-400 px-2.5 py-0.5 rounded-full border border-cyan-800/30">APP MOBILE</span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">用户端入口 (User Client Portal)</h3>
+            <p class="text-slate-400 text-xs mt-2 font-light leading-relaxed">
+              业主房屋交付进度追踪、特级工长资质核验、平台双向契约保证金安全托管，以及本地 RAG 智能 AI 诉求应答。
+            </p>
+            <ul class="mt-6 space-y-2.5 text-xs text-slate-400">
+              <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-cyan-400 text-[10px]"></i> 业主 / 设计师 / 工长三端身份动态切换</li>
+              <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-cyan-400 text-[10px]"></i> 实时资金退款监控器与资质电子证书</li>
+              <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-cyan-400 text-[10px]"></i> 一键无感申请人工坐席快速接管</li>
+            </ul>
+          </div>
+          <div class="mt-8 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="text-xs text-slate-500 group-hover:text-slate-300 transition-colors">模拟智能移动客户端</span>
+            <span class="h-8 w-8 rounded-full bg-slate-800/80 group-hover:bg-cyan-500 text-slate-300 group-hover:text-slate-950 flex items-center justify-center transition-all">
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </span>
+          </div>
+        </div>
+
+        <!-- RIGHT: ADMIN & CSR CONSOLE -->
+        <div id="btn-enter-admin" class="group relative bg-[#0e1626]/80 hover:bg-[#121c32]/90 border border-slate-800 hover:border-amber-500/50 rounded-3xl p-8 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer shadow-xl hover:shadow-amber-950/20 flex flex-col justify-between">
+          <div class="absolute inset-0 bg-gradient-to-b from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-3xl"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="h-12 w-12 rounded-2xl bg-amber-950/85 border border-amber-800/40 flex items-center justify-center text-amber-500">
+                <i class="fa-solid fa-server text-xl"></i>
+              </div>
+              <span class="text-[10px] font-mono bg-amber-950 text-amber-500 px-2.5 py-0.5 rounded-full border border-amber-800/30">SAAS WIDESCREEN</span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-amber-500 transition-colors">管理与客服端 (Admin/CSR Console)</h3>
+            <p class="text-slate-400 text-xs mt-2 font-light leading-relaxed">
+              企业合规坐席工作舱。提供智能 RAG Copilot 服务支持、紧急仲裁工单处理、数据脱敏沙盘治理以及平台运行可视化审计大屏。
+            </p>
+            <ul class="mt-6 space-y-2.5 text-xs text-slate-400">
+              <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-amber-500 text-[10px]"></i> AI 待接入会话监听与一键夺权式接管</li>
+              <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-amber-500 text-[10px]"></i> 跨流程工单看板与全链路 SMS 推送通知</li>
+              <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-amber-500 text-[10px]"></i> 动态自研知识库追加与合规脱敏审计</li>
+            </ul>
+          </div>
+          <div class="mt-8 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="text-xs text-slate-500 group-hover:text-slate-300 transition-colors">企业级宽屏控制端</span>
+            <span class="h-8 w-8 rounded-full bg-slate-800/80 group-hover:bg-amber-500 text-slate-300 group-hover:text-slate-950 flex items-center justify-center transition-all">
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer credit -->
+    <footer class="text-center text-xs text-slate-500 max-w-7xl mx-auto w-full pt-8 border-t border-slate-900 z-10 font-light flex flex-col md:flex-row justify-between items-center gap-4">
+      <p>© 2026 LZJPro. 全量闭环安全物理隔离系统. 仅限企业级预览测试.</p>
+      <div class="flex items-center gap-4 font-mono">
+        <span>UTC: 2026-05-28</span>
+        <span>Version: V2.8.5-STABLE</span>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- ==================== 2. USER CLIENT PORTAL (用户端全屏) ==================== -->
+  <div id="user-portal-view" class="hidden min-h-screen bg-[#070b13] py-8 px-4 flex-col items-center justify-center relative bg-gradient-to-b from-slate-950 to-[#05080e]">
+    <!-- Ambient mesh -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.03),transparent_70%)] pointer-events-none"></div>
+
+    <!-- Top Floating Return Gateway Header -->
+    <div class="w-full max-w-md flex items-center justify-between mb-4 z-10 px-1">
+      <button id="btn-user-exit" class="flex items-center gap-2 bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-300 hover:text-white px-3 py-1.5 rounded-full text-xs transition-colors shadow-lg active:scale-95">
+        <i class="fa-solid fa-arrow-left"></i> <span>返回登录网关</span>
+      </button>
+      <div class="text-[11px] font-mono tracking-wide text-cyan-500 bg-cyan-950/40 border border-cyan-800/30 px-3 py-1 rounded-full">
+        <span>LZJPro Client Portal</span>
+      </div>
+    </div>
+
+    <!-- Phone Bezel Envelope CONTAINER -->
+    <div class="w-full max-w-md bg-black rounded-[46px] p-4 shadow-2xl relative border-4 border-slate-800/70 overflow-hidden shadow-cyan-950/20">
+      
+      <!-- Top notch simulation -->
+      <div class="phone-notch"></div>
+
+      <!-- Live Notification Banner Box (Toast Inside APP) -->
+      <div id="inner-app-alert" class="hidden absolute top-10 left-4 right-4 bg-amber-500 text-slate-950 rounded-xl p-3 shadow-xl z-[90] animate-bounce text-xs flex items-start gap-2.5 border-l-4 border-amber-300">
+        <i class="fa-solid fa-bell mt-0.5 text-sm animate-pulse"></i>
+        <div>
+          <strong class="font-bold">系统契约变更：</strong>
+          <span id="inner-app-alert-msg">工单进度已推进。已发送通知！</span>
+        </div>
+      </div>
+
+      <!-- App Screen Context -->
+      <div class="bg-[#0b101b] w-full min-h-[640px] max-h-[720px] rounded-[32px] overflow-hidden flex flex-col justify-between relative mt-1 select-none">
+        
+        <!-- App Status Header Bar -->
+        <header class="bg-[#0f1626] border-b border-slate-850 px-4 pt-4 pb-3 flex flex-col gap-2.5 z-20 shadow-md">
+          <div class="flex items-center justify-between mt-1">
+            <span class="text-[10px] font-mono font-medium text-slate-400">09:41 <i class="fa-solid fa-location-arrow text-[8px] text-cyan-400"></i></span>
+            <div class="flex items-center gap-1.5 text-slate-400 text-[10px]">
+              <i class="fa-solid fa-wifi"></i>
+              <i class="fa-solid fa-battery-three-quarters text-slate-300"></i>
+            </div>
+          </div>
+
+          <!-- Dynamic Role Picker Selector -->
+          <div class="flex items-center justify-between pt-1">
+            <div class="flex items-center gap-2">
+              <div class="h-8 w-8 rounded-full bg-cyan-950 border border-cyan-800/70 text-cyan-400 flex items-center justify-center font-bold text-xs" id="user-avatar-tag">
+                张
+              </div>
+              <div>
+                <span class="text-[10px] uppercase font-mono tracking-normal text-slate-400 block font-light">切换预览身份</span>
+                <select id="user-role-selector" class="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer p-0 -mt-1 block hover:text-cyan-400 transition-colors">
+                  <option value="业主张先生" class="bg-[#151e30] text-white">业主：张先生 (交付托管中)</option>
+                  <option value="设计师莉萨" class="bg-[#151e30] text-white">设计师：莉萨 (质押核销中)</option>
+                  <option value="工长王大壮" class="bg-[#151e30] text-white">工长：王大壮 (合规测训中)</option>
+                </select>
+              </div>
+            </div>
+            
+            <span id="user-escrow-amount" class="text-right text-[11px] font-mono text-cyan-300 bg-cyan-950/80 px-2 py-1 rounded border border-cyan-900/40">
+              托管: ¥385,000
+            </span>
+          </div>
+        </header>
+
+        <!-- Dynamic Simulated Loading Overlay inside Phone -->
+        <div id="phone-loader" class="hidden absolute inset-0 bg-[#0b101be6] transition-opacity duration-200 z-50 flex flex-col items-center justify-center gap-3">
+          <div class="h-8 w-8 rounded-full border-2 border-cyan-500/20 border-t-cyan-400 animate-spin"></div>
+          <p class="text-[10.5px] font-mono text-cyan-400">LocalDB 正在安全互通并同步...</p>
+        </div>
+
+        <!-- APP Screens: Chat Section & Main Area -->
+        <div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4 bg-slate-950/45" id="user-chat-messages-container">
+          <!-- Automatic Initial Welcome Bubble inside App Screen -->
+          <div class="flex gap-2.5 items-start max-w-[85%] self-start">
+            <div class="h-7 w-7 rounded-lg bg-cyan-950 border border-cyan-800/50 flex items-center justify-center text-cyan-400 text-xs flex-shrink-0">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-[9px] text-slate-400">LZJPro 闭环合规AI</span>
+              <div class="bg-slate-900 border border-slate-850 px-3 py-2.5 rounded-2xl rounded-tl-none text-xs text-slate-200 leading-relaxed shadow-sm">
+                您好！我是 LZJPro 数字化交付共管保护协议 AI。我已调阅您的平台共管合规契约。您可以直接查询资金安全、工长信息或提请退款。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Human Takeover Active Indicator Bar inside Chat -->
+        <div id="transfer-takeover-success-badge" class="hidden px-4 py-1.5 bg-emerald-950/80 border-y border-emerald-800/40 text-emerald-400 text-[10px] text-center font-mono font-medium tracking-wide animate-pulse z-15 flex items-center justify-center gap-1.5">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          <span>🟢 陆专员(在线安全合规专家)已接管会话 // 人工直连中</span>
+        </div>
+
+        <!-- APP Screen Bottom Actions & Input -->
+        <footer class="bg-[#0c1221] border-t border-slate-850 p-3 z-20 shadow-xl">
+          <!-- Hot Pills Area -->
+          <div id="hot-pills-bar" class="flex gap-2 overflow-x-auto pb-2.5 pr-2 select-none scrollbar-none scroll-smooth">
+            <button class="bg-[#151e30] hover:bg-[#1a253c] text-cyan-400 border border-cyan-900/30 px-2.5 py-1 rounded-full text-[10px] whitespace-nowrap active:scale-95 transition-transform shrink-0" onclick="triggerPillText('進行极速退款')">
+              💸 进行极速退款
+            </button>
+            <button class="bg-[#151e30] hover:bg-[#1a253c] text-cyan-400 border border-cyan-900/30 px-2.5 py-1 rounded-full text-[10px] whitespace-nowrap active:scale-95 transition-transform shrink-0" onclick="triggerPillText('工長王大壯资质核验')">
+              🎖️ 验证王大壮工长
+            </button>
+            <button class="bg-[#151e30] hover:bg-[#1a253c] text-cyan-400 border border-cyan-900/30 px-2.5 py-1 rounded-full text-[10px] whitespace-nowrap active:scale-95 transition-transform shrink-0" onclick="triggerPillText('查詢合同與托管進度')">
+              📋 合同进度查询
+            </button>
+            <button class="bg-[#151e30] hover:bg-[#1a253c] text-cyan-400 border border-cyan-900/30 px-2.5 py-1 rounded-full text-[10px] whitespace-nowrap active:scale-95 transition-transform shrink-0" onclick="triggerPillText('家裝主材延付賠付標準')">
+              🔍 延期交付自研FAQ
+            </button>
+          </div>
+
+          <!-- Input bar -->
+          <div class="flex gap-2">
+            <div class="flex-1 bg-slate-950 border border-slate-850 rounded-2xl px-3 py-1.5 flex items-center gap-2 group focus-within:ring-2 focus-within:ring-cyan-500/20 focus-within:border-cyan-500/50 transition-all">
+              <input type="text" id="user-chat-input" placeholder="输入敏感词如'回扣'会被审计大屏捕捉..." class="bg-transparent border-none text-xs text-white focus:outline-none w-full placeholder:text-slate-500">
+              <span id="transfer-requested-blinker" class="hidden h-2.5 w-2.5 rounded-full bg-amber-500 pulsing-alert-ring shrink-0" title="人工呼叫队列中"></span>
+            </div>
+            
+            <button id="btn-user-send" class="h-8 w-8 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-slate-950 flex items-center justify-center transition-all active:scale-95 shrink-0">
+              <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+
+            <!-- Human Transfer Request Button -->
+            <button id="btn-user-transfer" title="一键接入人工坐席保护" class="h-8 px-2.5 rounded-xl bg-gradient-to-tr from-amber-600 to-orange-500 hover:brightness-110 text-white flex items-center justify-center gap-1 transition-all active:scale-95 shrink-0 min-w-[70px]">
+              <i class="fa-solid fa-headset text-xs"></i>
+              <span class="text-[9.5px] font-semibold">转人工</span>
+            </button>
+          </div>
+        </header>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== 3. MANAGEMENT & SERVICE TERMINAL (客服与管理端全屏) ==================== -->
+  <div id="admin-portal-view" class="hidden min-h-screen bg-[#070a13] flex flex-row relative">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 bg-[#0a0e1c] border-r border-slate-850 flex flex-col justify-between p-4 flex-shrink-0 z-30">
+      <div class="flex flex-col gap-6">
+        <!-- Logo Header -->
+        <div class="flex items-center gap-3 px-1">
+          <div class="h-8 w-8 bg-gradient-to-tr from-amber-600 to-yellow-400 rounded-lg flex items-center justify-center text-slate-950 font-bold text-sm shadow shadow-amber-500/10">
+            D
+          </div>
+          <div>
+            <h1 class="text-sm font-bold tracking-tight text-white leading-tight">LZJPro Dashboard</h1>
+            <p class="text-[9px] text-amber-500/80 font-mono tracking-widest uppercase">CSR Super Term</p>
+          </div>
+        </div>
+
+        <!-- Role selection inside sidebar (Administrative Privacy Decoupling Panel) -->
+        <div class="bg-[#101726] border border-slate-800/80 rounded-xl p-3">
+          <div class="flex items-center gap-1.5 text-[9.5px] font-mono text-slate-400 uppercase tracking-widest mb-1.5">
+            <i class="fa-solid fa-lock-open text-amber-500"></i>
+            <span>隐私解密视窗级别</span>
+          </div>
+          <select id="admin-role-selector" class="w-full bg-[#162035] border border-slate-700/60 rounded text-xs p-1 text-slate-200 focus:outline-none cursor-pointer">
+            <option value="SUPER_ADMIN" selected>超级管理员 (全量明文解密)</option>
+            <option value="CSR_AGENT">一般客服坐席 (敏感数脱敏/部分阻断)</option>
+          </select>
+          <div class="mt-2 text-[9px] text-slate-500 border-t border-slate-800 pt-1.5 flex items-center justify-between">
+            <span>数据级防露级：</span>
+            <span id="mask-status-badge" class="font-mono text-emerald-400 text-[8.5px]">未脱敏 DECRYPTED</span>
+          </div>
+        </div>
+
+        <!-- Sidebar Tabs -->
+        <nav class="flex flex-col gap-1">
+          <button id="tab-btn-takeover" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-slate-300 hover:bg-slate-800 active-tab bg-slate-900 border border-slate-800">
+            <div class="flex items-center gap-2.5">
+              <i class="fa-solid fa-headset text-sm w-4"></i>
+              <span>待办席接入通道</span>
+            </div>
+            <!-- Alert badge showing active human transfer counts -->
+            <span id="sidebar-red-alert-badge" class="hidden h-5 w-5 bg-red-600 text-white rounded-full flex items-center justify-center font-mono text-[9.5px] font-bold pulsing-alert-ring"></span>
+          </button>
+
+          <button id="tab-btn-kanban" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-slate-400 hover:bg-slate-800">
+            <i class="fa-solid fa-chart-gantt text-sm w-4"></i>
+            <span>待处工单看板</span>
+          </button>
+
+          <button id="tab-btn-faq" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-slate-400 hover:bg-slate-800">
+            <i class="fa-solid fa-shield-halved text-sm w-4"></i>
+            <span>脱敏沙盘与FAQ配置</span>
+          </button>
+
+          <button id="tab-btn-audit" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-slate-400 hover:bg-slate-800 flex-1">
+            <i class="fa-solid fa-chart-line text-sm w-4"></i>
+            <span>安全合规审计大屏</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Exit Button -->
+      <div class="pt-4 border-t border-slate-850">
+        <button id="btn-admin-exit" class="w-full flex items-center justify-center gap-2 bg-slate-900 border border-slate-800 hover:bg-red-950/45 hover:border-red-900/40 text-slate-400 hover:text-red-400 py-2.5 rounded-xl text-xs transition-colors shadow">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>退出至登录网关</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel Area -->
+    <main class="flex-1 overflow-y-auto flex flex-col justify-between min-h-screen relative p-6">
+      <!-- Ambient overlay inside Admin Workspace -->
+      <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-blue-900/5 to-transparent pointer-events-none"></div>
+
+      <!-- Floating Broadcast notification window -->
+      <div id="broadcast-notification" class="hidden absolute top-4 right-6 bg-slate-950 border border-amber-500/30 text-slate-200 rounded-xl p-4 shadow-xl z-50 max-w-sm w-full animate-slide-in flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 text-amber-500 font-mono text-xs">
+            <i class="fa-solid fa-mobile flex-shrink-0 animate-bounce"></i>
+            <strong>通知推送网关 [已激活]</strong>
+          </div>
+          <button onclick="document.getElementById('broadcast-notification').style.display='none'" class="text-slate-500 hover:text-white text-xs">&times;</button>
+        </div>
+        <p id="broadcast-notification-msg" class="text-xs font-light text-slate-300">工期状态已推进，短信网关发出提醒成功！</p>
+      </div>
+
+      <!-- Core Work Panels -->
+      <div class="relative z-10 flex-1 flex flex-col">
+        <!-- 3a. ACCESS & TAKEOVER CHAT PORTAL -->
+        <section id="panel-takeover" class="flex-1 flex flex-col lg:flex-row gap-6 relative">
+          <!-- Live list of Customer Connections Queue -->
+          <div class="w-full lg:w-80 bg-[#0c101d] border border-slate-850 rounded-2xl p-4 flex flex-col gap-4">
+            <h3 class="text-xs font-bold text-slate-300 uppercase tracking-widest font-mono flex items-center justify-between">
+              <span>用户会话监管队列</span>
+              <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+            </h3>
+            
+            <div class="flex flex-col gap-2.5 id-connections-queue" id="connections-queue-container">
+              <!-- Dynamically populated customer list -->
+            </div>
+          </div>
+
+          <!-- Active Managed Chat Desk -->
+          <div class="flex-1 bg-[#0c101d] border border-slate-850 rounded-2xl p-4 flex flex-col justify-between" style="min-height: 480px;">
+            <div class="flex items-center justify-between border-b border-slate-850 pb-3 mb-4">
+              <div class="flex items-center gap-3">
+                <div class="h-8 w-8 rounded bg-cyan-950 text-cyan-400 flex items-center justify-center font-bold text-xs" id="active-chatting-avatar">
+                  张
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-white" id="active-chatting-name">与 业主张先生 通话中</h4>
+                  <p class="text-[10px] text-slate-400" id="active-chatting-escrow">共管账目托管点：¥385,000</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full border" id="active-chatting-status-badge">AI 深度分析托管中</span>
+                <button id="btn-agent-force-abort" class="hidden-element text-[10.5px] bg-red-950/40 text-red-400 border border-red-900/40 hover:bg-red-900/50 hover:text-white px-2.5 py-1 rounded transition-colors" onclick="abortAgentTakeover()">
+                  断开人工会话
+                </button>
+              </div>
+            </div>
+
+            <!-- Chat logs -->
+            <div class="flex-1 overflow-y-auto p-2 flex flex-col gap-4" id="agent-workspace-chat-scroller">
+              <!-- Dynamically syncs with user chat messages -->
+            </div>
+
+            <!-- Manual CSR Copilot Helper Bar (Suggest and response) -->
+            <div class="mt-4 border-t border-slate-850 pt-4 flex flex-col gap-3">
+              <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5 text-[10px] text-amber-500 font-mono font-medium">
+                    <i class="fa-solid fa-sparkles text-xs"></i>
+                    <span>RAG 推荐话术 (微调安全提示词)</span>
+                  </div>
+                  <p id="copilot-suggested-text" class="text-xs text-slate-300 italic mt-1 font-light">"您好，针对您提到的该诉求，我司已根据保障细则启动优先仲裁，锁入 3% 的专有品质保险池，请安心等候验收..."</p>
+                </div>
+                <button class="bg-amber-600 hover:bg-amber-500 text-slate-950 text-xs font-semibold px-3 py-1.5 rounded-lg whitespace-nowrap active:scale-95 transition-transform" onclick="sendCopilotSuggested()">
+                  <i class="fa-solid fa-paper-plane mr-1"></i>快捷发送
+                </button>
+              </div>
+
+              <!-- Manual CSR Typing bar -->
+              <div class="flex gap-2">
+                <input type="text" id="agent-chat-input" placeholder="作为坐席回复当前用户，发送将强制接管为人工..." class="flex-1 bg-slate-950 border border-slate-850 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-amber-500/50 focus:border-amber-500/50 transition-all">
+                <button id="btn-agent-send" class="h-9 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-slate-950 text-xs font-bold transition-all active:scale-95">
+                  发送
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3b. TICKET FLOWS KANBAN -->
+        <section id="panel-kanban" class="hidden flex-1 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-white">契约合规工单看板</h3>
+              <p class="text-xs text-slate-400 font-light mt-0.5">用户触发的合规争议与极速退款工单流转系统，移动及客服双通道即时互通</p>
+            </div>
+            <button class="bg-slate-900 border border-slate-800 hover:bg-slate-800 text-xs text-slate-300 hover:text-white px-3 py-1.5 rounded-lg" onclick="addNewDemoTicket()">
+              <i class="fa-solid fa-plus mr-1"></i>创建模拟争议工单
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 flex-1 min-h-[500px]">
+            <!-- Column 1: Pending Audit -->
+            <div class="bg-[#0b0e1a] border border-slate-850 rounded-2xl p-4 flex flex-col gap-4">
+              <div class="flex items-center justify-between border-b border-slate-850 pb-2">
+                <span class="text-xs font-bold text-[#fecdd3] uppercase tracking-wider flex items-center gap-1.5">
+                  <span class="h-2 w-2 rounded-full bg-red-400"></span>
+                  待办接入核准 (PENDING)
+                </span>
+                <span class="bg-red-950 text-red-300 font-mono text-[10px] px-2 py-0.5 rounded-full" id="kanban-pending-count">0</span>
+              </div>
+              <div class="flex-1 flex flex-col gap-3 overflow-y-auto" id="kanban-col-pending"></div>
+            </div>
+
+            <!-- Column 2: In Progress -->
+            <div class="bg-[#0b0e1a] border border-slate-850 rounded-2xl p-4 flex flex-col gap-4">
+              <div class="flex items-center justify-between border-b border-slate-850 pb-2">
+                <span class="text-xs font-bold text-[#faf089] uppercase tracking-wider flex items-center gap-1.5">
+                  <span class="h-2 w-2 rounded-full bg-yellow-400 animate-pulse"></span>
+                  合规处理流转中 (ACTIVE)
+                </span>
+                <span class="bg-yellow-950 text-yellow-300 font-mono text-[10px] px-2 py-0.5 rounded-full" id="kanban-progress-count">0</span>
+              </div>
+              <div class="flex-1 flex flex-col gap-3 overflow-y-auto" id="kanban-col-progress"></div>
+            </div>
+
+            <!-- Column 3: Completed -->
+            <div class="bg-[#0b0e1a] border border-slate-850 rounded-2xl p-4 flex flex-col gap-4">
+              <div class="flex items-center justify-between border-b border-slate-850 pb-2">
+                <span class="text-xs font-bold text-[#c6f6d5] uppercase tracking-wider flex items-center gap-1.5">
+                  <span class="h-2 w-2 rounded-full bg-green-400"></span>
+                  合规结结案归档 (SOLVED)
+                </span>
+                <span class="bg-green-950 text-green-300 font-mono text-[10px] px-2 py-0.5 rounded-full" id="kanban-completed-count">0</span>
+              </div>
+              <div class="flex-1 flex flex-col gap-3 overflow-y-auto" id="kanban-col-completed"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3c. DESENSITIZATION & FAQ CONFIG PANEL -->
+        <section id="panel-faq" class="hidden flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          
+          <!-- Column Left: New FAQ Configuration (Write to platform RAG Data bounds) -->
+          <div class="flex flex-col gap-6">
+            <div class="bg-[#0c101d] border border-slate-850 rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 mb-2">
+                  <div class="h-6 w-6 rounded bg-amber-950 border border-amber-800 text-amber-500 flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-keyboard"></i>
+                  </div>
+                  <h3 class="text-sm font-bold text-white">平台 RAG 自研 FAQ 数据库写入配置</h3>
+                </div>
+                <p class="text-xs text-slate-400 font-light mb-4">在此写入新 FAQ 并同步到公共 LocalDB 知识库后，用户端 APP 再次输入模糊关键词（如“赔付”、“工长证书”）即可直接匹配！</p>
+                
+                <div class="space-y-3.5 text-xs">
+                  <div class="flex flex-col gap-1.5">
+                    <label class="font-medium text-slate-300">FAQ 合规条目标题</label>
+                    <input type="text" id="faq-title-input" placeholder="例如: 华府天境三期工地托管资金赔偿守则" class="bg-slate-950 border border-slate-850 rounded p-2 text-white placeholder:text-slate-600 focus:outline-none">
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label class="font-medium text-slate-300">匹配搜索关键词（以多英文逗号隔开）</label>
+                    <input type="text" id="faq-keywords-input" placeholder="如: 华府, 契约, 赔付, 迟延" class="bg-slate-950 border border-slate-850 rounded p-2 text-white placeholder:text-slate-600 focus:outline-none">
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label class="font-medium text-slate-300">条目官方说明话术（RAG 搜索结果精准匹配）</label>
+                    <textarea id="faq-content-input" rows="4" placeholder="在此输入官方合规细则。用户在APP提问类似词时，LZJPro机器人将在此闭环答复核心条目..." class="bg-slate-950 border border-slate-850 rounded p-2 text-white placeholder:text-slate-600 resize-none focus:outline-none"></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <button class="bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs py-2.5 rounded-lg active:scale-95 transition-transform mt-6" onclick="saveNewFaqToDb()">
+                <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>写入并同步平台 RAG 数据库
+              </button>
+            </div>
+
+            <!-- Dynamic FAQ Library -->
+            <div class="bg-[#0c101d] border border-slate-850 rounded-2xl p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="h-6 w-6 rounded bg-amber-950/40 border border-amber-900/40 text-amber-500 flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-database text-[10px]"></i>
+                  </div>
+                  <h3 class="text-sm font-bold text-white">RAG FAQ 知识匹配库 (内置及同步)</h3>
+                </div>
+                <!-- Reset button to restore defaults and supplement options -->
+                <button onclick="restoreDefaultFaqDatabase()" class="text-[10px] bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-400 hover:text-white px-2.5 py-1 rounded transition-colors duration-150">
+                  <i class="fa-solid fa-rotate-left mr-1"></i>恢复默认示例
+                </button>
+              </div>
+              
+              <div class="space-y-3 max-h-[300px] overflow-y-auto pr-1" id="faq-list-container">
+                <!-- FAQ Rows generated dynamically -->
+              </div>
+              
+              <!-- Quick Supplement preset template chips for users to quickly apply! -->
+              <div class="pt-3.5 border-t border-slate-850/60">
+                <span class="text-[10px] text-slate-500 font-medium block mb-2">⚡ 快速推荐模板 (点击拉起并自动填充配置):</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button onclick="loadFaqTemplate(0)" class="text-[10px] bg-amber-900/20 hover:bg-amber-900/35 text-amber-400 border border-amber-900/30 px-2.5 py-1.5 rounded transition-transform active:scale-95">
+                    + 延期款保赔付
+                  </button>
+                  <button onclick="loadFaqTemplate(1)" class="text-[10px] bg-cyan-900/20 hover:bg-cyan-900/35 text-cyan-400 border border-cyan-900/30 px-2.5 py-1.5 rounded transition-transform active:scale-95">
+                    + 工长上岗保险
+                  </button>
+                  <button onclick="loadFaqTemplate(2)" class="text-[10px] bg-teal-900/20 hover:bg-teal-900/35 text-teal-400 border border-teal-900/30 px-2.5 py-1.5 rounded transition-transform active:scale-95">
+                    + 信用保证金核销
+                  </button>
+                  <button onclick="loadFaqTemplate(3)" class="text-[10px] bg-rose-900/20 hover:bg-rose-900/35 text-rose-400 border border-rose-900/30 px-2.5 py-1.5 rounded transition-transform active:scale-95">
+                    + 设计定稿快速解冻
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column Right: Security Desensitization Sandbox Viewer -->
+          <div class="bg-[#0c101d] border border-slate-850 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <div class="h-6 w-6 rounded bg-amber-950 border border-amber-800 text-amber-500 flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-biohazard"></i>
+                  </div>
+                  <h3 class="text-sm font-bold text-white">治理级防露脱敏沙盘</h3>
+                </div>
+                <span class="text-[9px] font-mono tracking-widest text-[#63b3ed] bg-blue-950/50 px-2 py-0.5 rounded border border-blue-900/40">REGEXP PROTECTED</span>
+              </div>
+              <p class="text-xs text-slate-400 font-light mb-4">脱敏脱钩测试：切换左上角“隐私解密级别”，对比系统对财务账目、联系电话以及涉敏住址等合规数据的实时脱敏表现（安全防火墙）</p>
+
+              <!-- Live Sandox Datatable -->
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-slate-800 text-slate-400 font-medium">
+                      <th class="py-2 pr-2">合同相关方</th>
+                      <th class="py-2 pr-2">监管电话</th>
+                      <th class="py-2 pr-2">契约锁定池资金</th>
+                      <th class="py-2">监管账簿等级</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/40 text-slate-300 font-light" id="desens-table-body">
+                    <!-- Dynamic Data Rows with regex maskings -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-xs mt-6">
+              <span class="font-bold text-amber-500 block mb-1">💡 物理加密机制</span>
+              <p class="text-[11px] text-slate-400 leading-relaxed font-light">在『一般合规坐席』下，财务合同金额及敏感明细对外部坐席将遭到系统动态遮蔽阻断；切换至『超级管理员』将开启 100% 审计白名单明文透传查看权。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3d. AUDIT & LIVE MONITOR SCREEN -->
+        <section id="panel-audit" class="hidden flex-1 flex flex-col gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <!-- Metric 1 -->
+            <div class="bg-[#0b0e1a] border border-slate-850 rounded-2xl p-4">
+              <span class="text-[10px] text-slate-400 font-medium tracking-wide block uppercase font-mono">AI 无感代办接入率</span>
+              <div class="flex items-baseline gap-2 mt-2">
+                <span class="text-2xl font-bold font-display text-white">84.5%</span>
+                <span class="text-emerald-400 text-[10px] font-mono font-medium"><i class="fa-solid fa-arrow-trend-up"></i> +2.1%</span>
+              </div>
+            </div>
+            <!-- Metric 2 -->
+            <div class="bg-[#0b0e1a] border border-slate-850 rounded-2xl p-4">
+              <span class="text-[10px] text-slate-400 font-medium tracking-wide block uppercase font-mono">活跃争议诉求工单</span>
+              <div class="flex items-baseline gap-2 mt-2">
+                <span class="text-2xl font-bold font-display text-amber-500" id="audit-active-tickets-metric">2</span>
+                <span class="text-slate-500 text-[10px]">即时托管同步</span>
+              </div>
+            </div>
+            <!-- Metric 3 -->
+            <div class="bg-[#0b0e1a] border border-slate-850 rounded-2xl p-4">
+              <span class="text-[10px] text-slate-400 font-medium tracking-wide block uppercase font-mono">合规红线涉敏拦截</span>
+              <div class="flex items-baseline gap-2 mt-2">
+                <span class="text-2xl font-bold font-display text-rose-500" id="audit-warnings-metric">0</span>
+                <span class="text-rose-400 text-[10px] font-mono font-medium animate-pulse">● 严防红线</span>
+              </div>
+            </div>
+            <!-- Metric 4 -->
+            <div class="bg-[#0b0e1a] border border-slate-850 rounded-2xl p-4">
+              <span class="text-[10px] text-slate-400 font-medium tracking-wide block uppercase font-mono">WeChat Mini App 响应健康度</span>
+              <div class="flex items-baseline gap-2 mt-2">
+                <span class="text-2xl font-bold font-display text-cyan-400">99.8%</span>
+                <span class="text-slate-500 text-[10px]">健康运转</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Log and Charts Frame -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 flex-1">
+            <!-- Left 2 Cols: Monospaced Live Auditor Console -->
+            <div class="lg:col-span-2 bg-black border border-slate-800 rounded-2xl p-4 flex flex-col justify-between" style="min-height: 380px;">
+              <div class="flex items-center justify-between border-b border-slate-900 pb-3 mb-3">
+                <div class="flex items-center gap-2">
+                  <div class="h-2 w-2 rounded-full bg-red-500 animate-ping"></div>
+                  <strong class="text-xs font-mono tracking-wider text-rose-500">LZJPRO 安全守规物理合规审计大屏 (LIVE)</strong>
+                </div>
+                <button class="text-[10px] font-mono border border-slate-800 hover:border-slate-700 bg-slate-950 text-slate-400 hover:text-white px-2 py-1 rounded" onclick="clearLiveAuditLogs()">
+                  清空控制台日志
+                </button>
+              </div>
+
+              <!-- Live Logger Window -->
+              <div class="flex-1 overflow-y-auto font-mono text-[11px] text-emerald-500 leading-relaxed bg-[#030508]/90 border border-slate-950 rounded-xl p-3 max-h-[300px]" id="audit-terminal-log-scroller">
+                <!-- Retro log rows go here -->
+              </div>
+            </div>
+
+            <!-- Right 1 Col: Visual State and Quality Standard Checks -->
+            <div class="bg-[#0b0e1a] border border-slate-850 rounded-2xl p-4 flex flex-col justify-between">
+              <div>
+                <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-2">交付合规安全防壁等级</h4>
+                <p class="text-xs text-slate-400 font-light mb-4">平台实时监控项目交付共管中的合同金额纠纷红线占比：</p>
+
+                <!-- Custom visual statistics made of Tailwind & SVG elements -->
+                <div class="space-y-4 text-xs font-light">
+                  <div class="space-y-1.5">
+                    <div class="flex justify-between">
+                      <span class="text-slate-300">常规业务交付成功率 (AI完全办结)</span>
+                      <strong class="text-white font-mono">84.5%</strong>
+                    </div>
+                    <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
+                      <div class="bg-cyan-500 h-full" style="width: 84.5%"></div>
+                    </div>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <div class="flex justify-between">
+                      <span class="text-slate-300">人工坐席介入及中转率</span>
+                      <strong class="text-white font-mono">15.5%</strong>
+                    </div>
+                    <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
+                      <div class="bg-amber-500 h-full" style="width: 15.5%"></div>
+                    </div>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <div class="flex justify-between">
+                      <span class="text-[#fca5a5]">高危敏感审计碰撞 (涉爆红线)</span>
+                      <strong class="text-[#f87171] font-mono" id="audit-warnings-rate-badge">0.0%</strong>
+                    </div>
+                    <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
+                      <div class="bg-rose-500 h-full transition-all duration-300" id="audit-warnings-bar" style="width: 0%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-[10px] text-slate-500 leading-relaxed pt-4 border-t border-slate-850 mt-4">
+                注：碰撞率一经越过 <span class="text-rose-400">0.5% 红线</span>，系统安全隔离舱将立刻冻结底层共管账簿资金拨付，并触发工位管理员人工仲裁。
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+  <!-- ==================== VANILLA JAVASCRIPT LOGIC DIRECT EXECUTION ==================== -->
+  <script>
+    // ================== DATA REPOSITORIES (LOCAL STORAGE INITIALIZATION) ==================
+    const defaultFaqs = [
+      {
+        title: "家装主材延期交付赔付标准",
+        keywords: ["延期", "赔付", "主材", "迟延"],
+        content: "凡在平台登记托管的项目，主材迟延交付超5个自然日起，每迟延一日，平台将从托管保证金中强制解冻划拨 0.1% 违约金派发给业主，至高不超合同款 10%。"
+      },
+      {
+        title: "工长实名认证与实操测训规约",
+        keywords: ["工长", "认证", "证书", "王大壮", "王富强"],
+        content: "所有上岗工产必须要具备三项认证：核心特种操作资格证、合规测训电子证书、雇主高额承保责任险。不合规定者直接停止拨付阶段款。"
+      },
+      {
+        title: "共管品质保证金核销解冻返还规章",
+        keywords: ["保证金", "共管", "款项", "解冻"],
+        content: "当阶段性核销节点（水电隐蔽、泥木总体验、竣工总评）由三方签字确认无误48小时内，托管账目保证金平台极速解冻返还至对方，提标不收取任何二次杂费。"
+      }
+    ];
+
+    const defaultTickets = [
+      { id: "TKB-0921", user: "业主张先生", project: "华府天境3期-0802室", issue: "瓷砖到货延误纠纷，厂商拒绝拨付滞纳违约滞留款", status: "pending", priority: "high", time: "2026-05-28 09:12" },
+      { id: "TKB-0834", user: "工长王大壮", project: "西山壹号院水电底段", issue: "节点三方到场确认水电隐蔽工期解冻卡审进度请求", status: "progress", priority: "medium", time: "2026-05-28 08:30" },
+      { id: "TKB-0711", user: "设计师莉萨", project: "保利天悦5期美学履约", issue: "设计师效果图渲染定案，申请仲裁品质保证金结清核销", status: "completed", priority: "low", time: "2026-05-27 15:45" }
+    ];
+
+    // Initialize Local Database on Load
+    function initDatabase() {
+      if (!localStorage.getItem("faq_synced_db")) {
+        localStorage.setItem("faq_synced_db", JSON.stringify(defaultFaqs));
+      }
+      if (!localStorage.getItem("tickets_synced_db")) {
+        localStorage.setItem("tickets_synced_db", JSON.stringify(defaultTickets));
+      }
+      if (!localStorage.getItem("current_user_id")) {
+        localStorage.setItem("current_user_id", "业主张先生");
+      }
+      if (!localStorage.getItem("desens_active_role")) {
+        localStorage.setItem("desens_active_role", "SUPER_ADMIN");
+      }
+      
+      // Initialize connection statuses
+      const clients = ["业主张先生", "设计师莉萨", "工长王大壮"];
+      clients.forEach(c => {
+        if (localStorage.getItem(`status_transfer_requested_${c}`) === null) {
+          localStorage.setItem(`status_transfer_requested_${c}`, "false");
+        }
+        if (localStorage.getItem(`status_agent_active_${c}`) === null) {
+          localStorage.setItem(`status_agent_active_${c}`, "false");
+        }
+        
+        // Chat histories
+        if (!localStorage.getItem(`chat_history_${c}`)) {
+          let initHistory = [];
+          if (c === "业主张先生") {
+            initHistory = [
+              { sender: "user", text: "您好，我买的这批大理石板材已经推迟交付5天了。这符合平台的延期赔付大纲不？", time: "09:02" },
+              { sender: "bot", text: "🔍 正在进行语义化 RAG 匹配：『家装主材延期交付赔付标准』... 匹配成功！\\n\\n业主张先生您好，根据延迟规则：主材迟延交付超5天起，每日可获得托管金额的 0.1% 强制违约金结算划拨（当前合同最高安全受保）。您是否要生成极速投诉单派发客服审核？", time: "09:03" }
+            ];
+          } else if (c === "设计师莉萨") {
+            initHistory = [
+              { sender: "user", text: "我已经按平台规章提交了保利天悦5期的全套VR效果图定标图纸，王工长那边的验收一直卡在解冻流程，我想申诉解冻履约金。", time: "08:15" },
+              { sender: "bot", text: "🔍 检测到契约资金申诉关键词。根据共管品质保证金核销解冻返还规章，节点签字后48小时内理应结案。已为您调阅相关状态，如有纠纷，请一键点击『转人工』，我们的安全合规专家将接管仲裁。", time: "08:16" }
+            ];
+          } else {
+            initHistory = [
+              { sender: "user", text: "我是王大壮，今天来核对我的实操合规测测证书，怎么看还没认证？", time: "08:35" },
+              { sender: "bot", text: "安全核准AI为您提取到『工长实名认证与实操测训规约』：所有认证资质在后台库备案后全端可现。需要为您调阅电子凭证核对认证细目吗？", time: "08:35" }
+            ];
+          }
+          localStorage.setItem(`chat_history_${c}`, JSON.stringify(initHistory));
+        }
+      });
+
+      // Compliance logs
+      if (!localStorage.getItem("audit_security_logs")) {
+        const initialLogs = [
+          { timestamp: "09:10:15", type: "SYSTEM", text: "LZJPRO 安全守规物理合规审计内核启动成功..." },
+          { timestamp: "09:12:44", type: "RAG_DB", text: "已对接 LocalDB 平台知识仓。内置家装合规 3 套基础大纲已对齐。" },
+          { timestamp: "09:15:30", type: "SECURITY", text: "数据脱敏引擎挂载完成。支持姓名、身份证、合同流水行动态脱敏防护。" },
+          { timestamp: "09:22:04", type: "SYSTEM", text: "客户端三端(业主、设计师、工长)数据通道联通完成。互通模式激活。" }
+        ];
+        localStorage.setItem("audit_security_logs", JSON.stringify(initialLogs));
+      }
+    }
+
+
+    // ================== GLOBAL STATE ACCESSORS ==================
+    let activePortal = "gateway"; // 'gateway' | 'user' | 'admin'
+    let selectedUser = "业主张先生";
+    let selectedAgentTab = "takeover"; // 'takeover' | 'kanban' | 'faq' | 'audit'
+    let sensitiveTriggerCount = 0;
+
+    // View Switching Engine
+    const views = {
+      gateway: document.getElementById("gateway-view"),
+      user: document.getElementById("user-portal-view"),
+      admin: document.getElementById("admin-portal-view")
+    };
+
+    function switchPortal(portalName) {
+      activePortal = portalName;
+      // Close all
+      Object.keys(views).forEach(k => {
+        views[k].classList.add("hidden");
+        views[k].classList.remove("flex", "block");
+      });
+
+      if (portalName === "gateway") {
+        views.gateway.classList.remove("hidden");
+        views.gateway.classList.add("flex");
+      } else if (portalName === "user") {
+        views.user.classList.remove("hidden");
+        views.user.classList.add("flex");
+        // Show loader inside phone briefly for realism
+        const loader = document.getElementById("phone-loader");
+        loader.classList.remove("hidden");
+        setTimeout(() => {
+          loader.classList.add("hidden");
+        }, 600);
+      } else if (portalName === "admin") {
+        views.admin.classList.remove("hidden");
+        views.admin.classList.add("flex");
+      }
+
+      writeLog("SYSTEM", `Portal Switched to: [${portalName.toUpperCase()}] Console`);
+      syncAndRenderFullUI();
+    }
+
+
+    // ================== AUDIT LOGGER & compliance word scanner ==================
+    function writeLog(type, text) {
+      const logs = JSON.parse(localStorage.getItem("audit_security_logs") || "[]");
+      const pad = (n) => n.toString().padStart(2, '0');
+      const d = new Date();
+      const timeStr = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      logs.unshift({ timestamp: timeStr, type, text });
+      localStorage.setItem("audit_security_logs", JSON.stringify(logs));
+      renderAuditLogs();
+    }
+
+    function clearLiveAuditLogs() {
+      localStorage.setItem("audit_security_logs", JSON.stringify([]));
+      writeLog("SYSTEM", "管理员清空了物理审计日志流水线。恢复初始化跟踪监控...");
+    }
+
+    // Sensitive Words Compliance List
+    const SENSITIVE_WORDS = ["回扣", "内部违规", "套现", "机密泄漏", "保密", "内部账目", "差价", "走私", "偷漏税", "恶意解冻"];
+
+    function scanSensitiveWord(text, user) {
+      let found = null;
+      SENSITIVE_WORDS.forEach(word => {
+        if (text.includes(word)) {
+          found = word;
+        }
+      });
+      if (found) {
+        sensitiveTriggerCount++;
+        writeLog("SECURITY_ALERT", `高危红线碰撞！用户 [${user}] 触发敏感核心防护词「${found}」。在会话输入流：“${text}”`);
+        // Trigger alert badge count update
+        const badge = document.getElementById("audit-warnings-metric");
+        if (badge) {
+          badge.textContent = sensitiveTriggerCount;
+        }
+        // Update metric rate
+        const rateBadge = document.getElementById("audit-warnings-rate-badge");
+        const rateBar = document.getElementById("audit-warnings-bar");
+        if (rateBadge && rateBar) {
+          const rate = Math.min((sensitiveTriggerCount * 0.15), 1.0).toFixed(2);
+          rateBadge.textContent = `${rate}%`;
+          rateBar.style.width = `${Math.min(sensitiveTriggerCount * 15, 100)}%`;
+        }
+        
+        // Show simulated SMS broadcast in admin and user ends
+        triggerSMSBroadcast(`高危安全警报！[LZJPro内核] 已捕获 [${user}] 输入敏感词「${found}」，合规警哨已介入！`);
+      }
+    }
+
+
+    // ================== SYSTEM SMS & APPS TOAST INTEGRATION ==================
+    function triggerSMSBroadcast(message) {
+      // 1. Show outer browser sandbox broadcast
+      const broadcastBox = document.getElementById("broadcast-notification");
+      const broadcastMsg = document.getElementById("broadcast-notification-msg");
+      if (broadcastBox && broadcastMsg) {
+        broadcastMsg.textContent = message;
+        broadcastBox.classList.remove("hidden");
+        // Auto-dismiss after 6s
+        setTimeout(() => {
+          broadcastBox.classList.add("hidden");
+        }, 6000);
+      }
+
+      // 2. Show in-app mobile header toast
+      const appAlert = document.getElementById("inner-app-alert");
+      const appAlertMsg = document.getElementById("inner-app-alert-msg");
+      if (appAlert && appAlertMsg) {
+        appAlertMsg.textContent = message;
+        appAlert.classList.remove("hidden");
+        setTimeout(() => {
+          appAlert.classList.add("hidden");
+        }, 5000);
+      }
+    }
+
+
+    // ================== TICKET ACTIONS (KANBAN SYNC) ==================
+    function addNewDemoTicket() {
+      const tickets = JSON.parse(localStorage.getItem("tickets_synced_db") || "[]");
+      const randId = `TKB-${Math.floor(Math.random() * 9000 + 1000)}`;
+      const newT = {
+        id: randId,
+        user: "业主张先生",
+        project: "模拟突发工程合规仲裁",
+        issue: "因工序验收标准纠纷，工长主动提起核销核准仲裁请求",
+        status: "pending",
+        priority: "high",
+        time: "今日实时"
+      };
+      tickets.unshift(newT);
+      localStorage.setItem("tickets_synced_db", JSON.stringify(tickets));
+      writeLog("TICKET_CREATION", `新增人工合规业务工单：[${randId}] 相关方为 业主张先生`);
+      triggerSMSBroadcast(`🚨 [工单警讯] 新增安全整改合规工单 ${randId}，请管理员进入看板查收派发！`);
+      syncAndRenderFullUI();
+    }
+
+    function moveTicketState(ticketId, nextState) {
+      const tickets = JSON.parse(localStorage.getItem("tickets_synced_db") || "[]");
+      const t = tickets.find(x => x.id === ticketId);
+      if (t) {
+        const prev = t.status;
+        t.status = nextState;
+        localStorage.setItem("tickets_synced_db", JSON.stringify(tickets));
+        writeLog("TICKET_UPDATE", `工单 [${ticketId}] 被调整。阶段 [${prev}] ➔ [${nextState}]`);
+        triggerSMSBroadcast(`📱 [短信网关已自动向用户发送状态变更] 工单 [${ticketId}] 进度变更为：${nextState === "progress" ? "处理流转中" : "合规结案归档"}！`);
+        syncAndRenderFullUI();
+      }
+    }
+
+
+    // ================== FAQ LOGIC (RAG DATA STORAGE WRITER) ==================
+    function saveNewFaqToDb() {
+      const title = document.getElementById("faq-title-input").value.trim();
+      const keywordsRaw = document.getElementById("faq-keywords-input").value.trim();
+      const content = document.getElementById("faq-content-input").value.trim();
+
+      if (!title || !keywordsRaw || !content) {
+        alert("请完整填写合规 RAG FAQ 所有项！");
+        return;
+      }
+      const keywords = keywordsRaw.split(",").map(k => k.trim().toLowerCase());
+      const faqList = JSON.parse(localStorage.getItem("faq_synced_db") || "[]");
+      
+      faqList.push({ title, keywords, content });
+      localStorage.setItem("faq_synced_db", JSON.stringify(faqList));
+
+      writeLog("FAQ_DB_SYNC", `配置了全新RAG匹配项：[${title}] 同步写入本地索引库`);
+      triggerSMSBroadcast(`💾 [RAG数据库同步] 已向全局 LocalStorage FAQ 索引注入词库关联：「${keywordsRaw}」！`);
+
+      // Clear input
+      document.getElementById("faq-title-input").value = "";
+      document.getElementById("faq-keywords-input").value = "";
+      document.getElementById("faq-content-input").value = "";
+
+      syncAndRenderFullUI();
+    }
+
+
+    // ================== INTERACTIVE FAQ MATCHING ENGINE AND TEMPLATE LOADER ==================
+    function renderFaqList() {
+      const container = document.getElementById("faq-list-container");
+      if (!container) return;
+
+      const faqList = JSON.parse(localStorage.getItem("faq_synced_db") || "[]");
+      container.innerHTML = "";
+
+      if (faqList.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-6 border border-dashed border-slate-800 rounded-xl text-slate-500 text-xs">
+            <i class="fa-solid fa-folder-open mb-1.5 text-lg block text-slate-600"></i>
+            匹配库空空如也，请从下方快速导入或写入新条款！
+          </div>
+        `;
+        return;
+      }
+
+      faqList.forEach((faq, index) => {
+        const item = document.createElement("div");
+        item.className = "bg-slate-950/60 hover:bg-slate-950/90 border border-slate-850 hover:border-slate-800 rounded-xl p-3.5 flex flex-col gap-2 transition-all group duration-200 select-text";
+        
+        const kwChips = faq.keywords.map(kw => `
+          <span class="text-[9px] bg-amber-950/35 text-amber-500 border border-amber-900/40 px-1.5 py-0.5 rounded font-mono font-medium">${kw}</span>
+        `).join("");
+
+        item.innerHTML = `
+          <div class="flex items-start justify-between">
+            <h4 class="text-xs font-bold text-white leading-snug flex-1">${faq.title}</h4>
+            <div class="flex gap-2 opacity-50 group-hover:opacity-100 transition-opacity ml-2">
+              <button onclick="fillFormFromFaq(${index})" class="text-slate-400 hover:text-amber-400 text-[11px] p-0.5" title="点击编辑此条目">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button onclick="deleteFaqFromDb(${index})" class="text-slate-400 hover:text-rose-400 text-[11px] p-0.5" title="删除该词条">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+          <p class="text-[10.5px] text-slate-400 font-light leading-relaxed whitespace-pre-line">${faq.content}</p>
+          <div class="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-slate-900/40 mt-1">
+            <span class="text-[9px] text-slate-500 shrink-0 font-medium font-mono">🔑 RAG 检索关键词:</span>
+            ${kwChips}
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function deleteFaqFromDb(index) {
+      const faqList = JSON.parse(localStorage.getItem("faq_synced_db") || "[]");
+      const removed = faqList.splice(index, 1)[0];
+      localStorage.setItem("faq_synced_db", JSON.stringify(faqList));
+      writeLog("FAQ_DB_SYNC", `从本地 RAG 库删除了词条「${removed.title}」`);
+      triggerSMSBroadcast(`🗑️ [RAG数据同步] 移除了对「${removed.title}」词库的关联！`);
+      syncAndRenderFullUI();
+    }
+
+    function fillFormFromFaq(index) {
+      const faqList = JSON.parse(localStorage.getItem("faq_synced_db") || "[]");
+      const faq = faqList[index];
+      if (faq) {
+        document.getElementById("faq-title-input").value = faq.title;
+        document.getElementById("faq-keywords-input").value = faq.keywords.join(", ");
+        document.getElementById("faq-content-input").value = faq.content;
+        writeLog("SYSTEM", `已在自研写入配置表单中自动填入词条：「${faq.title}」，修改后点击下方同步按钮即可覆盖或保存新值`);
+      }
+    }
+
+    function restoreDefaultFaqDatabase() {
+      localStorage.setItem("faq_synced_db", JSON.stringify(defaultFaqs));
+      writeLog("FAQ_DB_SYNC", "管理员恢复还原默认自研 RAG FAQ 文学白皮书底层表单");
+      triggerSMSBroadcast("💾 [RAG大纲还原] 已成功将 FAQ 配对词库重置为 3 套初始共管条例。");
+      syncAndRenderFullUI();
+    }
+
+    const QUICK_FAQ_TEMPLATES = [
+      {
+        title: "华府天境三期项目延误赔付白皮书",
+        keywords: "延期, 华府, 赔付, 迟延",
+        content: "针对华府天境三期项目之特批绿色通道理赔：凡是因施工方或商家缺货、拖延导致的工期滞缓，累计起算自第5个自然日起，按日解冻锁定3%品质保证金由平台先行垫付划拨直赔给业主，到期闭环无需扯皮纠缠。"
+      },
+      {
+        title: "特级金牌工长实名及高额意外雇主责任险认证",
+        keywords: "认证, 证书, 王大壮, 资质",
+        content: "平台签约工长如王大壮等均经过严格特种技工操作证初训审计，且其雇主伤害补充保险已全程由平安保险在链结完成托管备案（注册代号：LZJ-CERT-2026-WDZ003），在保额免赔限度内提供100%兜底保障。"
+      },
+      {
+        title: "平台共管品质保证金48H极速核销解冻及返还暂行规约",
+        keywords: "共管, 保证金, 款项, 解冻, 资金",
+        content: "平台三方共管专款池，只要某一履约成果阶段（如水电、油木、油漆工程）获得业主、工长和监理在客户端完成核签确认，系统将在48小时内开启自动出库和清算解冻流，不设任何二次违规手续费用阻滞。"
+      },
+      {
+        title: "保利天悦5期终稿VR效果图三方联签30MIN极速解冻条规",
+        keywords: "莉萨, 设计, VR, 效果图, 划付",
+        content: "由莉萨老师负责完成并提交的保利天悦5期终稿VR效果理赔成果，经平台内部设计审查和三方签合完毕，可触发特特批程序，在30分钟之内将共预支款或尾项划付解冻，简化常规结算阻力。"
+      }
+    ];
+
+    function loadFaqTemplate(index) {
+      const t = QUICK_FAQ_TEMPLATES[index];
+      if (t) {
+        document.getElementById("faq-title-input").value = t.title;
+        document.getElementById("faq-keywords-input").value = t.keywords;
+        document.getElementById("faq-content-input").value = t.content;
+        writeLog("SYSTEM", `已载入匹配库示例模板: [${t.title}]！修改内容并点击“写入并同步”即可生效。`);
+      }
+    }
+
+
+    // ================== HUMAN TRANSFER & CSR TAKEOVER MECHANISM ==================
+    function requestHumanTransfer() {
+      const currentUser = localStorage.getItem("current_user_id") || "业主张先生";
+      localStorage.setItem(`status_transfer_requested_${currentUser}`, "true");
+      
+      // Add system prompt bubble
+      const hist = JSON.parse(localStorage.getItem(`chat_history_${currentUser}`) || "[]");
+      hist.push({
+        sender: "system",
+        text: "🚨 呼叫人工接入成功。当前全渠道排队序列第【1】位，我们已在B端管理大屏发出声光警备，请安心等待陆专员或相关坐席接入此会话。",
+        time: "现在"
+      });
+      localStorage.setItem(`chat_history_${currentUser}`, JSON.stringify(hist));
+
+      writeLog("CSR_TRANSFER", `用户 [${currentUser}] 手动发起『转人工客服』，等待席端即时接管...`);
+      triggerSMSBroadcast(`🚨 [高光提醒] 用户 [${currentUser}] 申请转呼入人工作班！请客服坐席立刻进入“代办接入”处理！`);
+
+      syncAndRenderFullUI();
+    }
+
+    function takeoverUserSession(userId) {
+      localStorage.setItem(`status_agent_active_${userId}`, "true");
+      localStorage.setItem(`status_transfer_requested_${userId}`, "false"); // clear pending
+      
+      // Append CSR joined message
+      const hist = JSON.parse(localStorage.getItem(`chat_history_${userId}`) || "[]");
+      hist.push({
+        sender: "system",
+        text: `🟢 陆专员(在线安全合规专家)已强制接管本栏目安全保护。当前会话正处于完全物理人工直连通道中。`,
+        time: "现在"
+      });
+      localStorage.setItem(`chat_history_${userId}`, JSON.stringify(hist));
+
+      writeLog("CSR_TAKEOVER", `客服坐席接管了与 [${userId}] 的通讯会话权限。开启客服直连。`);
+      triggerSMSBroadcast(`🟢 [接入成功] CSR 席位陆专员已安全接纳 [${userId}] 的咨询，AI bot 智能托管已暂时停用。`);
+
+      syncAndRenderFullUI();
+    }
+
+    function abortAgentTakeover() {
+      const userId = localStorage.getItem("current_user_id") || "业主张先生";
+      localStorage.setItem(`status_agent_active_${userId}`, "false");
+      localStorage.setItem(`status_transfer_requested_${userId}`, "false");
+
+      const hist = JSON.parse(localStorage.getItem(`chat_history_${userId}`) || "[]");
+      hist.push({
+        sender: "system",
+        text: `🤖 坐席已解脱该通道管辖，当前接回 LZJPro AI 自动共管。你可以继续输入内容向我发问。`,
+        time: "现在"
+      });
+      localStorage.setItem(`chat_history_${userId}`, JSON.stringify(hist));
+
+      writeLog("CSR_ABORT", `客服断开并关闭了对 [${userId}] 的人工作。接回AI托管`);
+      triggerSMSBroadcast(`🤖 LZJPro 智能 AI 履约大脑已重归对该项目通道的监控。`);
+
+      syncAndRenderFullUI();
+    }
+
+
+    // ================== SEND MESSAGE CONTROLLER (USER PORTAL) ==================
+    function submitUserMessage() {
+      const input = document.getElementById("user-chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const user = localStorage.getItem("current_user_id") || "业主张先生";
+      const hist = JSON.parse(localStorage.getItem(`chat_history_${user}`) || "[]");
+      
+      const pad = (n) => n.toString().padStart(2, '0');
+      const d = new Date();
+      const timeStr = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+
+      // Insert User message
+      hist.push({ sender: "user", text, time: timeStr });
+      localStorage.setItem(`chat_history_${user}`, JSON.stringify(hist));
+      input.value = "";
+
+      // Scan security risks
+      scanSensitiveWord(text, user);
+
+      // Check if takeover
+      const isAgentActive = localStorage.getItem(`status_agent_active_${user}`) === "true";
+      
+      if (!isAgentActive) {
+        // AI response simulation with RAG matching
+        writeLog("AI_QUERY", `用户 [${user}] 提问 AI: “${text}”`);
+
+        // Create thinking bubble temporarily in state or render
+        hist.push({ sender: "bot", thinking: true });
+        localStorage.setItem(`chat_history_${user}`, JSON.stringify(hist));
+        renderUserChat();
+
+        setTimeout(() => {
+          // Remove thinking state
+          const updatedHist = JSON.parse(localStorage.getItem(`chat_history_${user}`) || "[]");
+          const thinkIndex = updatedHist.findIndex(x => x.thinking === true);
+          if (thinkIndex !== -1) {
+            updatedHist.splice(thinkIndex, 1);
+          }
+
+          // RAG search
+          const faqs = JSON.parse(localStorage.getItem("faq_synced_db") || "[]");
+          let bestMatch = null;
+          faqs.forEach(f => {
+            f.keywords.forEach(kw => {
+              if (text.toLowerCase().includes(kw)) {
+                bestMatch = f;
+              }
+            });
+          });
+
+          let replyObj = { sender: "bot", time: timeStr };
+
+          if (text.includes("退款")) {
+            // Return progress tracking card of Refund speed track
+            replyObj.text = `已为您检索到资金保障大纲，触发【LZJPro 极速退款追溯模块】。我们已于前置信托中冻结该部分纠纷品质保金。进度明细如下：`;
+            replyObj.refundCard = {
+              user,
+              project: user === "业主张先生" ? "华府天境3期" : user === "设计师莉萨" ? "保利天悦5期" : "西山壹号院",
+              amount: user === "业主张先生" ? "¥385,000.00" : user === "设计师莉萨" ? "¥86,000.00" : "¥120,000.00",
+              percent: 75,
+              step: 3
+            };
+            writeLog("COMPLIANCE_BOT", `AI 匹配并下发极速退款追踪面板给 [${user}]`);
+          } else if (text.includes("工长") || text.includes("资质") || text.includes("王大壮") || text.includes("王富强")) {
+            // Return Credential Gold star card
+            replyObj.text = `已调阅金金牌特级资质电子注册系统，为您输出目前挂牌派发工长的【合规认证保单】如下，点击证书可调阅防伪区块链签名：`;
+            replyObj.certificateCard = {
+              name: "王大壮",
+              level: "特级金牌工长 (极高信用等级)",
+              insName: "平安雇主意外突发责任保单 (保额500w)",
+              code: "LZJ-CERT-2026-WDZ003",
+              passed: true
+            };
+            writeLog("COMPLIANCE_BOT", `AI 调取并输出工长王大壮实名认证凭证卡给 [${user}]`);
+          } else if (text.includes("合同") || text.includes("进度") || text.includes("款项") || text.includes("托管")) {
+            // Return contract milestones
+            replyObj.text = `已安全链接托管资金总线。以下是您当前履约交接的节点信托：`;
+            replyObj.contractProgressCard = {
+              user,
+              phase: user === "业主张先生" ? "阶段2-水电隐蔽完成验收" : user === "设计师莉萨" ? "设计初定稿" : "施工备料阶段",
+              escrowStatus: "三方合规监管中 (平安保险联保)"
+            };
+            writeLog("COMPLIANCE_BOT", `AI 匹配并输出履约节点托管进度图给 [${user}]`);
+          } else if (bestMatch) {
+            // Custom matching target
+            replyObj.text = `🔍 匹配到自研 RAG 数据库文献：【${bestMatch.title}】。\n\n${bestMatch.content}`;
+            writeLog("COMPLIANCE_BOT", `AI 精准匹配 RAG 自创词条 [${bestMatch.title}] 给 [${user}]`);
+          } else {
+            replyObj.text = `LZJPro交付共管大脑已为您安全索引知识库。平台目前就主材赔偿延期、工长合规凭证、共管款金托管均提供了安全白皮书，没能找到匹配条目。\n\n如需处理，强烈建议您在上方点击【⚡ 转人工】，我将为您接通人工合规专员陆专员为您启动优先赔决权。`;
+          }
+
+          updatedHist.push(replyObj);
+          localStorage.setItem(`chat_history_${user}`, JSON.stringify(updatedHist));
+          syncAndRenderFullUI();
+        }, 1200);
+      } else {
+        // Human takeover typing tracking
+        writeLog("CSR_TAKEOVER_CONVERSATION", `用户 [${user}] 提交消息给在线人工席：「${text}」`);
+      }
+
+      syncAndRenderFullUI();
+    }
+
+    function triggerPillText(textVal) {
+      const input = document.getElementById("user-chat-input");
+      if (input) {
+        input.value = textVal;
+        submitUserMessage();
+      }
+    }
+
+
+    // ================== SEND MESSAGE CONTROLLER (B-END ADMIN/SUPPORT PORTAL) ==================
+    function submitAgentMessage() {
+      const input = document.getElementById("agent-chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const user = localStorage.getItem("current_user_id") || "业主张先生";
+      const hist = JSON.parse(localStorage.getItem(`chat_history_${user}`) || "[]");
+      
+      const pad = (n) => n.toString().padStart(2, '0');
+      const d = new Date();
+      const timeStr = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+
+      // Force join taking takeover
+      localStorage.setItem(`status_agent_active_${user}`, "true");
+      localStorage.setItem(`status_transfer_requested_${user}`, "false");
+
+      hist.push({ sender: "agent", text, time: timeStr });
+      localStorage.setItem(`chat_history_${user}`, JSON.stringify(hist));
+      input.value = "";
+
+      writeLog("CSR_REPLY", `陆专员手动接驳会话，发消息给 [${user}]：“${text}”`);
+      syncAndRenderFullUI();
+    }
+
+    function sendCopilotSuggested() {
+      const suggest = document.getElementById("copilot-suggested-text").textContent;
+      const cleanText = suggest.replace(/"/g, "");
+      const user = localStorage.getItem("current_user_id") || "业主张先生";
+      
+      const hist = JSON.parse(localStorage.getItem(`chat_history_${user}`) || "[]");
+      const pad = (n) => n.toString().padStart(2, '0');
+      const d = new Date();
+      const timeStr = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+
+      // Force takeover active
+      localStorage.setItem(`status_agent_active_${user}`, "true");
+      localStorage.setItem(`status_transfer_requested_${user}`, "false");
+
+      hist.push({ sender: "agent", text: cleanText, time: timeStr });
+      localStorage.setItem(`chat_history_${user}`, JSON.stringify(hist));
+
+      writeLog("CSR_COPILOT_SEND", `坐席一键使用 Copilot 安全回复方案给 [${user}]`);
+      syncAndRenderFullUI();
+    }
+
+
+    // ================== CORE RENDERING ENGINES ==================
+
+    // 1. Render User-end Chat Scroller
+    function renderUserChat() {
+      const userChatContainer = document.getElementById("user-chat-messages-container");
+      if (!userChatContainer) return;
+
+      const user = localStorage.getItem("current_user_id") || "业主张先生";
+      const hist = JSON.parse(localStorage.getItem(`chat_history_${user}`) || "[]");
+
+      // Reset
+      userChatContainer.innerHTML = "";
+
+      hist.forEach(m => {
+        const bubble = document.createElement("div");
+        bubble.className = "flex gap-2.5 items-start max-w-[85%] animate-fade-in";
+
+        if (m.sender === "user") {
+          bubble.className += " self-end flex-row-reverse";
+          bubble.innerHTML = `
+            <div class="h-7 w-7 rounded-lg bg-cyan-600 text-slate-950 flex items-center justify-center font-bold text-xs flex-shrink-0">
+              ${user.substring(2, 3)}
+            </div>
+            <div class="flex flex-col gap-1 items-end">
+              <span class="text-[9px] text-slate-500">${user} · ${m.time}</span>
+              <div class="bg-cyan-600 text-slate-950 px-3 py-2 rounded-2xl rounded-tr-none text-xs leading-relaxed font-normal shadow-sm">
+                ${m.text}
+              </div>
+            </div>
+          `;
+        } else if (m.sender === "system") {
+          bubble.className = "w-full justify-center max-w-full my-1";
+          bubble.innerHTML = `
+            <div class="bg-amber-950/40 border border-amber-900/30 text-amber-400 px-4 py-1.5 rounded-xl text-[10px] text-center font-mono max-w-[90%] leading-relaxed tracking-wide">
+              ${m.text}
+            </div>
+          `;
+        } else if (m.thinking) {
+          bubble.className += " self-start";
+          bubble.innerHTML = `
+            <div class="h-7 w-7 rounded-lg bg-cyan-950 border border-cyan-900/40 flex items-center justify-center text-cyan-400 text-xs flex-shrink-0 animate-pulse">
+              <i class="fa-solid fa-spinner animate-spin"></i>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-[9px] text-cyan-500 font-mono animate-pulse">LZJPro AI正在检索自研 FAQ 契约保理库...</span>
+              <div class="bg-slate-900 border border-slate-850 px-3 py-2 rounded-2xl rounded-tl-none text-xs text-slate-400 italic">
+                查找合规条款中...
+              </div>
+            </div>
+          `;
+        } else {
+          // AI or CSR Agent reply
+          const isCSR = m.sender === "agent";
+          const senderLogo = isCSR ? '<i class="fa-solid fa-user-shield text-xs"></i>' : '<i class="fa-solid fa-robot"></i>';
+          const senderTitle = isCSR ? "在线人工合规席(陆专员)" : "LZJPro 闭环合规AI";
+          const senderAvatarClass = isCSR ? "bg-amber-950 text-amber-500 border-amber-800" : "bg-cyan-950 text-cyan-400 border-cyan-800/50";
+          const textBubbleClass = isCSR ? "bg-amber-950/40 border border-amber-900/40 text-amber-100" : "bg-slate-900 border border-slate-850 text-slate-200";
+
+          let innerCardHtml = "";
+
+          // Render embedded cards if they exist
+          if (m.refundCard) {
+            innerCardHtml = `
+              <div class="mt-2.5 bg-[#121826] border-2 border-dashed border-emerald-500/30 rounded-2xl p-3.5 flex flex-col gap-2.5 shadow-lg">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] text-emerald-400 font-mono font-semibold tracking-wider uppercase flex items-center gap-1">
+                    <span class="h-1.5 w-1.5 rounded bg-emerald-400 animate-ping"></span>极速退款追溯机制
+                  </span>
+                  <span class="text-[9px] bg-emerald-950 text-emerald-400 px-1.5 py-0.5 rounded font-mono">12MIN SPEED RUN</span>
+                </div>
+                <div>
+                  <h5 class="text-xs font-bold text-white">${m.refundCard.project} - 共管退保账册</h5>
+                  <p class="text-[10px] text-slate-400 mt-0.5">信托锁定垫付额度: <strong class="text-emerald-400 font-mono">${m.refundCard.amount}</strong></p>
+                </div>
+                
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[9px] text-slate-400">
+                    <span>退款核算审核进度</span>
+                    <span>75% 顺畅</span>
+                  </div>
+                  <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden">
+                    <div class="bg-gradient-to-r from-teal-500 to-emerald-400 h-full" style="width: 75%"></div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-4 text-center text-[8.5px] font-mono text-slate-500 pt-1">
+                  <div class="text-emerald-400 font-medium">发起</div>
+                  <div class="text-emerald-400 font-medium font-medium">存证校验</div>
+                  <div class="text-emerald-400 font-medium">仲裁批核</div>
+                  <div>出库拨付</div>
+                </div>
+              </div>
+            `;
+          }
+
+          if (m.certificateCard) {
+            innerCardHtml = `
+              <div class="mt-2.5 bg-[#18130e] border-2 border-amber-500/20 rounded-2xl p-4 flex flex-col gap-3 relative overflow-hidden shadow-lg">
+                <!-- Waterstamp -->
+                <i class="fa-solid fa-stamp text-6xl text-amber-500/[0.04] absolute right-2 bottom-1 rotate-12"></i>
+                
+                <div class="flex items-start justify-between">
+                  <div>
+                    <span class="text-[9px] text-amber-500 font-mono block uppercase">PLATFORM EXCELLENT VERIFIED</span>
+                    <h5 class="text-xs font-bold text-slate-100 flex items-center gap-1.5 mt-0.5">
+                      特级金牌工长资保证书
+                      <i class="fa-solid fa-square-check text-emerald-400"></i>
+                    </h5>
+                  </div>
+                  <span class="text-[9px] font-bold text-amber-500 tracking-tight flex items-center"><i class="fa-solid fa-star text-xs mr-0.5"></i>5.0</span>
+                </div>
+
+                <div class="space-y-1.5 text-[10px] font-light text-slate-300">
+                  <div class="flex justify-between border-b border-amber-500/[0.08] pb-1">
+                    <span>资质工长姓名:</span><strong class="text-white">${m.certificateCard.name}</strong>
+                  </div>
+                  <div class="flex justify-between border-b border-amber-500/[0.08] pb-1">
+                    <span>实操测评保单:</span><strong class="text-white font-mono">${m.certificateCard.insName}</strong>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>保单备案链证:</span><strong class="text-amber-500/80 font-mono text-[9px]">${m.certificateCard.code}</strong>
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-amber-500/[0.08] flex items-center justify-between text-[9px] text-slate-400 font-light">
+                  <span>三方联签合规</span>
+                  <span class="text-emerald-400 font-bold bg-emerald-950/40 px-1.5 py-0.5 rounded"><i class="fa-solid fa-shield mr-0.5"></i> 校验已通过</span>
+                </div>
+              </div>
+            `;
+          }
+
+          if (m.contractProgressCard) {
+            innerCardHtml = `
+              <div class="mt-2.5 bg-[#0f1524] border border-slate-800 rounded-2xl p-3 flex flex-col gap-2 shadow-lg">
+                <div class="flex items-center justify-between border-b border-slate-850 pb-1.5">
+                  <span class="text-[10px] text-slate-400 flex items-center gap-1"><i class="fa-solid fa-file-contract text-cyan-400"></i>交付监管条目详情</span>
+                  <span class="text-[8.5px] text-emerald-400 bg-emerald-950 px-1.5 rounded-full font-mono">SECURE</span>
+                </div>
+                <div class="text-[11px] space-y-2">
+                  <div class="flex justify-between">
+                    <span class="text-slate-400">项目契约阶段:</span>
+                    <strong class="text-white">${m.contractProgressCard.phase}</strong>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-400">托管资金库保状态:</span>
+                    <strong class="text-emerald-400">${m.contractProgressCard.escrowStatus}</strong>
+                  </div>
+                </div>
+
+                <!-- Step icons -->
+                <div class="relative flex items-center justify-between py-2 text-[10px] select-none">
+                  <div class="absolute left-0 right-0 h-0.5 bg-slate-800 top-1/2 -translate-y-1/2"></div>
+                  <div class="relative z-10 h-5 w-5 rounded-full bg-cyan-600 text-slate-950 flex items-center justify-center font-bold text-[9px]">1</div>
+                  <div class="relative z-10 h-5 w-5 rounded-full bg-cyan-600 text-slate-950 flex items-center justify-center font-bold text-[9px]">2</div>
+                  <div class="relative z-10 h-5 w-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-bold text-[9px]">3</div>
+                  <div class="relative z-10 h-5 w-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-bold text-[9px]">4</div>
+                </div>
+              </div>
+            `;
+          }
+
+          bubble.innerHTML = `
+            <div class="h-7 w-7 rounded-lg ${senderAvatarClass} border flex items-center justify-center text-xs flex-shrink-0">
+              ${senderLogo}
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-[9px] text-slate-400">${senderTitle} · ${m.time}</span>
+              <div class="${textBubbleClass} px-3 py-2.5 rounded-2xl rounded-tl-none text-xs leading-relaxed shadow-sm">
+                ${m.text}
+                ${innerCardHtml}
+              </div>
+            </div>
+          `;
+        }
+
+        userChatContainer.appendChild(bubble);
+      });
+
+      // Auto scroll
+      userChatContainer.scrollTop = userChatContainer.scrollHeight;
+    }
+
+    // 2. Render Admin-end active chat log
+    function renderAdminChat() {
+      const adminScroller = document.getElementById("agent-workspace-chat-scroller");
+      if (!adminScroller) return;
+
+      const user = localStorage.getItem("current_user_id") || "业主张先生";
+      const hist = JSON.parse(localStorage.getItem(`chat_history_${user}`) || "[]");
+
+      adminScroller.innerHTML = "";
+
+      hist.forEach(m => {
+        const bubble = document.createElement("div");
+        bubble.className = "flex gap-3 max-w-[85%] animate-fade-in text-xs";
+
+        if (m.sender === "user") {
+          bubble.className += " self-end flex-row-reverse";
+          bubble.innerHTML = `
+            <div class="h-7 w-7 rounded bg-cyan-600 text-slate-950 flex items-center justify-center font-bold text-xs flex-shrink-0">
+              ${user.substring(2, 3)}
+            </div>
+            <div class="flex flex-col gap-1 items-end">
+              <span class="text-[9.5px] text-slate-400 font-mono">${user} · ${m.time}</span>
+              <div class="bg-cyan-600 text-slate-950 px-3 py-2 rounded-xl text-xs font-normal">
+                ${m.text}
+              </div>
+            </div>
+          `;
+        } else if (m.sender === "system") {
+          bubble.className = "w-full justify-center max-w-full my-1";
+          bubble.innerHTML = `
+            <div class="bg-slate-900 border border-slate-850 text-slate-400 px-4 py-1.5 rounded text-[10px] font-mono leading-relaxed">
+              ${m.text}
+            </div>
+          `;
+        } else {
+          const isCSR = m.sender === "agent";
+          const senderLogo = isCSR ? '<i class="fa-solid fa-user-shield"></i>' : '<i class="fa-solid fa-robot"></i>';
+          const senderTitle = isCSR ? "CSR 席位专家陆专员" : "LZJPro 闭环AI内核专区";
+          const senderAvatarClass = isCSR ? "bg-amber-955 text-amber-500 border-amber-800" : "bg-cyan-955 text-cyan-400 border-cyan-800/40";
+          const textBubbleClass = isCSR ? "bg-amber-950/30 border border-amber-900/30 text-amber-100" : "bg-slate-900 border border-slate-850 text-slate-300";
+
+          bubble.innerHTML = `
+            <div class="h-7 w-7 rounded ${senderAvatarClass} border flex items-center justify-center text-xs flex-shrink-0">
+              ${senderLogo}
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-[9.5px] text-slate-400 font-mono">${senderTitle} · ${m.time}</span>
+              <div class="px-3 py-2 rounded-xl border ${textBubbleClass}">
+                ${m.text}
+              </div>
+            </div>
+          `;
+        }
+
+        adminScroller.appendChild(bubble);
+      });
+
+      adminScroller.scrollTop = adminScroller.scrollHeight;
+    }
+
+    // 3. Render connection channels lists
+    function renderConnectionsQueue() {
+      const container = document.getElementById("connections-queue-container");
+      if (!container) return;
+
+      const clients = ["业主张先生", "设计师莉萨", "工长王大壮"];
+      const focusedUser = localStorage.getItem("current_user_id") || "业主张先生";
+
+      container.innerHTML = "";
+
+      // Sidebar alerts counts
+      let pendingTransferCounts = 0;
+
+      clients.forEach(c => {
+        const isTransferRequested = localStorage.getItem(`status_transfer_requested_${c}`) === "true";
+        const isAgentActive = localStorage.getItem(`status_agent_active_${c}`) === "true";
+
+        if (isTransferRequested) {
+          pendingTransferCounts++;
+        }
+
+        const projectMap = {
+          "业主张先生": "华府天境3期-0802",
+          "设计师莉萨": "保利天悦5期-设计履约",
+          "工长王大壮": "西山壹号院-水电总检"
+        };
+
+        const item = document.createElement("div");
+        item.className = "group pointer-events-auto border rounded-xl p-3 flex flex-col gap-2 cursor-pointer transition-all duration-200 select-none " + 
+          (c === focusedUser ? "bg-[#182136] border-amber-500/40" : "bg-[#0e1324] border-slate-850 hover:bg-[#12192e] hover:border-slate-700");
+
+        // Set click handler to toggle currently focused customer channel!
+        item.onclick = () => {
+          localStorage.setItem("current_user_id", c);
+          writeLog("CSR_FOCUS_CHANGE", `管理员将工作台焦点切换为：与 [${c}] 会话数据层对齐`);
+          syncAndRenderFullUI();
+        };
+
+        let badgeHtml = "";
+        if (isAgentActive) {
+          badgeHtml = '<span class="text-[9px] bg-emerald-950 text-emerald-400 border border-emerald-800/50 px-2 py-0.5 rounded flex items-center gap-1">🟢 陆专员已接驳</span>';
+        } else if (isTransferRequested) {
+          badgeHtml = '<span class="text-[9px] bg-red-950 text-red-400 border border-red-800/50 px-2 py-0.5 rounded flex items-center gap-1 font-bold pulsing-alert-ring animate-pulse flex-shrink-0">⚠️ 申请人工直连席</span>';
+        } else {
+          badgeHtml = '<span class="text-[9px] bg-slate-900 border border-slate-800 text-slate-400 px-2 py-0.5 rounded-full">AI 托管中</span>';
+        }
+
+        let takeoverActionBtn = "";
+        if (isTransferRequested) {
+          takeoverActionBtn = `
+            <button class="w-full mt-2 text-[10.5px] font-bold py-1 bg-red-600 hover:bg-red-500 text-white rounded transition-colors" onclick="event.stopPropagation(); takeoverUserSession('${c}')">
+              🚨 立即一键进入接入接管
+            </button>
+          `;
+        } else if (isAgentActive) {
+          takeoverActionBtn = `
+            <button class="w-full mt-2 text-[10.5px] border border-red-900/50 hover:bg-red-950/45 text-red-400 rounded py-1 transition-colors" onclick="event.stopPropagation(); localStorage.setItem('status_agent_active_${c}', 'false'); syncAndRenderFullUI();">
+              × 断开接入
+            </button>
+          `;
+        } else {
+          takeoverActionBtn = `
+            <button class="w-full mt-2 text-[10.5px] bg-[#1d273d] hover:bg-[#25324d] text-slate-300 rounded py-1 transition-colors" onclick="event.stopPropagation(); takeoverUserSession('${c}')">
+              夺权级接管会话
+            </button>
+          `;
+        }
+
+        item.innerHTML = `
+          <div class="flex items-start justify-between gap-1">
+            <div class="flex items-center gap-2">
+              <div class="h-6 w-6 rounded bg-slate-800 font-bold text-slate-300 text-[10px] flex items-center justify-center">
+                ${c.substring(2, 3)}
+              </div>
+              <span class="text-xs font-bold text-white">${c}</span>
+            </div>
+            ${badgeHtml}
+          </div>
+          <div class="text-[10px] text-slate-400 font-light flex justify-between">
+            <span>交付标的:</span>
+            <span class="font-mono text-slate-300">${projectMap[c]}</span>
+          </div>
+          ${takeoverActionBtn}
+        `;
+
+        container.appendChild(item);
+      });
+
+      // Update sidebar alert notifications metrics
+      const sideBadge = document.getElementById("sidebar-red-alert-badge");
+      if (sideBadge) {
+        if (pendingTransferCounts > 0) {
+          sideBadge.textContent = pendingTransferCounts;
+          sideBadge.classList.remove("hidden");
+          sideBadge.classList.add("flex");
+        } else {
+          sideBadge.classList.add("hidden");
+        }
+      }
+    }
+
+    // 4. Render Ticket Boards - Kanban Grid
+    function renderKanban() {
+      const tickets = JSON.parse(localStorage.getItem("tickets_synced_db") || "[]");
+      const colPending = document.getElementById("kanban-col-pending");
+      const colProgress = document.getElementById("kanban-col-progress");
+      const colCompleted = document.getElementById("kanban-col-completed");
+
+      if (!colPending || !colProgress || !colCompleted) return;
+
+      // Reset columns
+      colPending.innerHTML = "";
+      colProgress.innerHTML = "";
+      colCompleted.innerHTML = "";
+
+      let countPen = 0;
+      let countProg = 0;
+      let countComp = 0;
+
+      tickets.forEach(t => {
+        const tCard = document.createElement("div");
+        tCard.className = "bg-[#111726]/90 border border-slate-800/80 rounded-xl p-3.5 flex flex-col gap-2 hover:border-slate-700 transition-colors";
+
+        const priorityColor = t.priority === "high" ? "rose" : t.priority === "medium" ? "yellow" : "cyan";
+
+        let actionBtnHtml = "";
+        if (t.status === "pending") {
+          countPen++;
+          actionBtnHtml = `
+            <button class="w-full mt-2 bg-yellow-600 hover:bg-yellow-500 text-slate-950 font-bold text-[10px] py-1.5 rounded transition-transform active:scale-95" onclick="moveTicketState('${t.id}', 'progress')">
+              派发至处理中 ➔
+            </button>
+          `;
+        } else if (t.status === "progress") {
+          countProg++;
+          actionBtnHtml = `
+            <button class="w-full mt-2 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-[10px] py-1.5 rounded transition-transform active:scale-95" onclick="moveTicketState('${t.id}', 'completed')">
+              审核通过 · 结案归档 ✓
+            </button>
+          `;
+        } else {
+          countComp++;
+          actionBtnHtml = `
+            <span class="w-full mt-2 text-center bg-slate-900 border border-slate-800/80 text-slate-500 font-mono text-[9px] py-1 rounded block">
+              <i class="fa-solid fa-stamp mr-1 text-emerald-500"></i>合规链上归档完成
+            </span>
+          `;
+        }
+
+        tCard.innerHTML = `
+          <div class="flex items-start justify-between">
+            <span class="font-mono text-[10px] text-slate-400 font-medium">${t.id}</span>
+            <span class="text-[9px] uppercase font-mono px-2 py-0.5 rounded bg-${priorityColor}-950/80 text-${priorityColor}-400 border border-${priorityColor}-900/30 font-bold">
+              ${t.priority}
+            </span>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-slate-200 mt-1">${t.project}</h4>
+            <p class="text-[10.5px] text-slate-400 font-light leading-relaxed mt-1">${t.issue}</p>
+          </div>
+          <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex justify-between items-center text-[9.5px] text-slate-500 font-light">
+            <span>提议方: <strong>${t.user}</strong></span>
+            <span>${t.time}</span>
+          </div>
+          ${actionBtnHtml}
+        `;
+
+        if (t.status === "pending") {
+          colPending.appendChild(tCard);
+        } else if (t.status === "progress") {
+          colProgress.appendChild(tCard);
+        } else {
+          colCompleted.appendChild(tCard);
+        }
+      });
+
+      // Update counters labels
+      document.getElementById("kanban-pending-count").textContent = countPen;
+      document.getElementById("kanban-progress-count").textContent = countProg;
+      document.getElementById("kanban-completed-count").textContent = countComp;
+
+      // Update audit widgets as well
+      const activeTextCountWidget = document.getElementById("audit-active-tickets-metric");
+      if (activeTextCountWidget) {
+        activeTextCountWidget.textContent = countPen + countProg;
+      }
+    }
+
+    // 5. Render Desensitization Sandbox Rows
+    const mockAccountsList = [
+      { name: "张生福业主", phone: "13812345678", amount: "385000", idCard: "42010219851214341X", addr: "华府天境3期-0802室" },
+      { name: "莉萨总设计师", phone: "13598765432", amount: "86000", idCard: "110105199201183315", addr: "保利天悦5期品质部" },
+      { name: "王大壮特金牌工", phone: "15980016621", amount: "120000", idCard: "310115197908051187", addr: "西山壹号院水电部" }
+    ];
+
+    function renderDesensitizationSandbox() {
+      const tbody = document.getElementById("desens-table-body");
+      if (!tbody) return;
+
+      const role = localStorage.getItem("desens_active_role") || "SUPER_ADMIN";
+      tbody.innerHTML = "";
+
+      mockAccountsList.forEach(userItem => {
+        let displayPhone = userItem.phone;
+        let displayAmount = userItem.amount;
+        let displayCard = userItem.idCard;
+
+        if (role === "SUPER_ADMIN") {
+          // Normal 明文
+          displayPhone = userItem.phone.replace(/(\d{3})(\d{4})(\d{4})/, "$1-$2-$3");
+          displayAmount = `¥${Number(userItem.amount).toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+          displayCard = userItem.idCard;
+        } else {
+          // Decoupled Masking
+          displayPhone = userItem.phone.substring(0, 3) + "****" + userItem.phone.substring(7);
+          displayAmount = "¥ *,***.** (受限制级脱敏阻断)";
+          displayCard = userItem.idCard.substring(0, 4) + "***********" + userItem.idCard.substring(15);
+        }
+
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-900/40 border-b border-slate-850/60 transition-colors";
+        tr.innerHTML = `
+          <td class="py-2.5 pr-2 font-medium text-white">${userItem.name}</td>
+          <td class="py-2.5 pr-2 font-mono text-xs">${displayPhone}</td>
+          <td class="py-2.5 pr-2 font-mono ${role === 'SUPER_ADMIN' ? 'text-emerald-400 font-medium' : 'text-slate-500 italic text-[10px]'}">${displayAmount}</td>
+          <td class="py-2.5 font-mono text-[10.5px] text-slate-400">${displayCard}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // 6. Render Compliance Monospaced Audit logger stream
+    function renderAuditLogs() {
+      const scroller = document.getElementById("audit-terminal-log-scroller");
+      if (!scroller) return;
+
+      const logs = JSON.parse(localStorage.getItem("audit_security_logs") || "[]");
+      scroller.innerHTML = "";
+
+      logs.forEach(logItem => {
+        const row = document.createElement("div");
+        row.className = "py-1 border-b border-slate-950 flex flex-col sm:flex-row items-start gap-1 sm:gap-4 font-mono select-text";
+
+        let typeColor = "text-sky-400";
+        if (logItem.type === "SECURITY" || logItem.type === "SECURITY_ALERT") {
+          typeColor = "text-rose-500 font-bold bg-rose-950/20 px-1 rounded animate-pulse";
+        } else if (logItem.type === "CSR_TAKEOVER" || logItem.type === "CSR_REPLY") {
+          typeColor = "text-amber-500 font-bold";
+        } else if (logItem.type === "TICKET_CREATION" || logItem.type === "TICKET_UPDATE") {
+          typeColor = "text-emerald-400";
+        }
+
+        row.innerHTML = `
+          <span class="text-slate-600 shrink-0 font-medium">[${logItem.timestamp}]</span>
+          <span class="${typeColor} shrink-0 text-[10px] leading-tight">&lt;${logItem.type}&gt;</span>
+          <span class="text-slate-300 font-light leading-relaxed">${logItem.text}</span>
+        `;
+        scroller.appendChild(row);
+      });
+    }
+
+
+    // ================== SIDEBAR NAVIGATION TABS HANDLERS ==================
+    const panels = {
+      takeover: document.getElementById("panel-takeover"),
+      kanban: document.getElementById("panel-kanban"),
+      faq: document.getElementById("panel-faq"),
+      audit: document.getElementById("panel-audit")
+    };
+
+    const tabBtns = {
+      takeover: document.getElementById("tab-btn-takeover"),
+      kanban: document.getElementById("tab-btn-kanban"),
+      faq: document.getElementById("tab-btn-faq"),
+      audit: document.getElementById("tab-btn-audit")
+    };
+
+    function switchAgentTab(tabName) {
+      selectedAgentTab = tabName;
+      // Close tabs
+      Object.keys(panels).forEach(k => {
+        if (panels[k]) {
+          panels[k].classList.add("hidden");
+          panels[k].classList.remove("block", "grid", "flex", "flex-1");
+        }
+        if (tabBtns[k]) {
+          tabBtns[k].classList.remove("bg-slate-900", "border", "border-slate-800", "text-white");
+          tabBtns[k].classList.add("text-slate-400");
+        }
+      });
+
+      // Show panel
+      if (panels[tabName]) {
+        panels[tabName].classList.remove("hidden");
+        if (tabName === "takeover") {
+          panels[tabName].classList.add("flex");
+        } else {
+          panels[tabName].classList.add("block");
+        }
+      }
+
+      // Highlight button
+      if (tabBtns[tabName]) {
+        tabBtns[tabName].classList.remove("text-slate-400");
+        tabBtns[tabName].classList.add("bg-slate-900", "border", "border-slate-800", "text-white");
+      }
+
+      writeLog("SYSTEM", `CSR Dashboard active Tab switched to [${tabName.toUpperCase()}]`);
+      syncAndRenderFullUI();
+    }
+
+
+    // ================== DYNAMIC GLOBAL SYNCHRONIZER ==================
+    function syncAndRenderFullUI() {
+      const user = localStorage.getItem("current_user_id") || "业主张先生";
+      const isAgentActive = localStorage.getItem(`status_agent_active_${user}`) === "true";
+      const isTransferRequested = localStorage.getItem(`status_transfer_requested_${user}`) === "true";
+
+      // 1. Update User Selector State inside Android
+      const selector = document.getElementById("user-role-selector");
+      if (selector) selector.value = user;
+
+      // Update avatar letter inside phone
+      const letter = user.substring(2, 3);
+      const avatarTag = document.getElementById("user-avatar-tag");
+      if (avatarTag) avatarTag.textContent = letter;
+
+      // Update Escrow funds tags
+      const escrowTag = document.getElementById("user-escrow-amount");
+      if (escrowTag) {
+        if (user === "业主张先生") escrowTag.textContent = "托管: ¥385,000";
+        else if (user === "设计师莉萨") escrowTag.textContent = "托管: ¥86,000";
+        else escrowTag.textContent = "托管: ¥120,000";
+      }
+
+      // 2. Clear or show Transfer blinkers
+      const blinker = document.getElementById("transfer-requested-blinker");
+      if (blinker) {
+        if (isTransferRequested) blinker.classList.remove("hidden");
+        else blinker.classList.add("hidden");
+      }
+
+      // Show active green connected popup inside mobile
+      const activeBanner = document.getElementById("transfer-takeover-success-badge");
+      if (activeBanner) {
+        if (isAgentActive) activeBanner.classList.remove("hidden");
+        else activeBanner.classList.add("hidden");
+      }
+
+      // 3. Update Admin Console Panel Titles
+      const chattingName = document.getElementById("active-chatting-name");
+      const chattingEscrow = document.getElementById("active-chatting-escrow");
+      const chattingAvatar = document.getElementById("active-chatting-avatar");
+      const chattingStatus = document.getElementById("active-chatting-status-badge");
+      const abortBtn = document.getElementById("btn-agent-force-abort");
+
+      if (chattingName && chattingEscrow && chattingAvatar) {
+        chattingName.textContent = `与 ${user} 进行通讯会话中`;
+        chattingAvatar.textContent = letter;
+        chattingEscrow.textContent = user === "业主张先生" ? "共管账目托管金：¥385,000.00" : user === "设计师莉萨" ? "共管账目托管金：¥86,000.00" : "共管账目托管金：¥120,000.00";
+      }
+
+      if (chattingStatus && abortBtn) {
+        if (isAgentActive) {
+          chattingStatus.textContent = "🟢 人工坐席已接管会话";
+          chattingStatus.className = "text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-900";
+          abortBtn.classList.remove("hidden");
+        } else if (isTransferRequested) {
+          chattingStatus.textContent = "🚨 用户急召人工介入";
+          chattingStatus.className = "text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-red-950 text-red-400 border border-red-900 pulsing-alert-ring animate-pulse";
+          abortBtn.classList.add("hidden");
+        } else {
+          chattingStatus.textContent = "🤖 AI 共管自动答复中";
+          chattingStatus.className = "text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-slate-900 text-slate-400 border border-slate-800";
+          abortBtn.classList.add("hidden");
+        }
+      }
+
+      // 4. Update Smart Copilot suggest bubbles
+      const suggestTextBox = document.getElementById("copilot-suggested-text");
+      if (suggestTextBox) {
+        if (user === "业主张先生") {
+          suggestTextBox.textContent = `"您好，我是安全合规陆专员。已查阅您的 契约 LJZ20260001 的华府主材共管安全单，对商家发生的5天滞延已介入锁定 3% 强行赔付保障。请您放心..."`;
+        } else if (user === "设计师莉萨") {
+          suggestTextBox.textContent = `"莉萨老师您好，针对您保利放交设计图已经由工长和业主三方核签。我们已将该 86k 保证金纳入 24H 平台终极解冻快审中..."`;
+        } else {
+          suggestTextBox.textContent = `"大壮工长您好，所有实操合规测测已接收。我们将于4h内向系统备案发照，保障责任意外险也已就位，请准备下月阶段核销解聘..."`;
+        }
+      }
+
+      // Render items
+      renderUserChat();
+      renderAdminChat();
+      renderConnectionsQueue();
+      renderKanban();
+      renderDesensitizationSandbox();
+      renderAuditLogs();
+      renderFaqList();
+    }
+
+
+    // ================== EVENT LISTENER BINDINGS ==================
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Initialize db
+      initDatabase();
+
+      const safeBindClick = (id, fn) => {
+        const el = document.getElementById(id);
+        if (el) el.onclick = fn;
+      };
+
+      const safeBindChange = (id, fn) => {
+        const el = document.getElementById(id);
+        if (el) el.onchange = fn;
+      };
+
+      const safeBindKeydown = (id, fn) => {
+        const el = document.getElementById(id);
+        if (el) el.onkeydown = fn;
+      };
+
+      // Home entry binders
+      safeBindClick("btn-enter-user", () => switchPortal("user"));
+      safeBindClick("btn-enter-admin", () => {
+        // Automatically switch admin panel defaults
+        switchPortal("admin");
+        switchAgentTab("takeover");
+      });
+
+      // Exits
+      safeBindClick("btn-user-exit", () => switchPortal("gateway"));
+      safeBindClick("btn-admin-exit", () => switchPortal("gateway"));
+
+      // App selectors switches
+      safeBindChange("user-role-selector", (e) => {
+        const selected = e.target.value;
+        localStorage.setItem("current_user_id", selected);
+        writeLog("CLIENT_LOGIN", `用户端 APP 模拟角色切换为：[${selected}]`);
+        
+        // Show local loading screen
+        const loader = document.getElementById("phone-loader");
+        if (loader) loader.classList.remove("hidden");
+        setTimeout(() => {
+          if (loader) loader.classList.add("hidden");
+          syncAndRenderFullUI();
+        }, 600);
+      });
+
+      // Admin security selector switches
+      safeBindChange("admin-role-selector", (e) => {
+        const val = e.target.value;
+        localStorage.setItem("desens_active_role", val);
+        
+        const badge = document.getElementById("mask-status-badge");
+        if (badge) {
+          if (val === "SUPER_ADMIN") {
+            badge.textContent = "未脱敏 DECRYPTED";
+            badge.className = "font-mono text-emerald-400 text-[8.5px]";
+          } else {
+            badge.textContent = "高级隐级 FASK MASKED";
+            badge.className = "font-mono text-amber-500 text-[8.5px]";
+          }
+        }
+        writeLog("PRIVACY_LEVEL_CHANGE", `管理员将数据查看密级调整为：${val === "SUPER_ADMIN" ? "1级管理员(明文)" : "2级客服(自动脱敏流)"}`);
+        renderDesensitizationSandbox();
+      });
+
+      // Tab Panel Switches inside support platform
+      safeBindClick("tab-btn-takeover", () => switchAgentTab("takeover"));
+      safeBindClick("tab-btn-kanban", () => switchAgentTab("kanban"));
+      safeBindClick("tab-btn-faq", () => switchAgentTab("faq"));
+      safeBindClick("tab-btn-audit", () => switchAgentTab("audit"));
+
+      // Send buttons links
+      safeBindClick("btn-user-send", () => submitUserMessage());
+      safeBindKeydown("user-chat-input", (e) => {
+        if (e.key === "Enter") submitUserMessage();
+      });
+
+      safeBindClick("btn-agent-send", () => submitAgentMessage());
+      safeBindKeydown("agent-chat-input", (e) => {
+        if (e.key === "Enter") submitAgentMessage();
+      });
+
+      // Human transfer requested click
+      safeBindClick("btn-user-transfer", () => requestHumanTransfer());
+
+      // Run default rendering to map everything smoothly on load
+      syncAndRenderFullUI();
+      writeLog("SYSTEM", "主会话数据库和双轮驱动控制流初始化配置对接就位。");
+    });
+  </script>
+</body>
+</html>

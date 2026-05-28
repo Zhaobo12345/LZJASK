@@ -1,0 +1,6 @@
+{
+  "name": "Intelligent Customer Service SaaS",
+  "description": "A high-fidelity B-side SaaS prototype for an Intelligent Customer Service System, featuring a multi-agent workspace, order states, tickets board, configuration dashboard with role-based data masking, and real-time visualization analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
