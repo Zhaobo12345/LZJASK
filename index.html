@@ -1149,6 +1149,38 @@
       syncAndRenderFullUI();
     }
 
+    function exitHumanService() {
+      const currentUser = localStorage.getItem("current_user_id") || "业主张先生";
+      localStorage.setItem(`status_transfer_requested_${currentUser}`, "false");
+      localStorage.setItem(`status_agent_active_${currentUser}`, "false");
+
+      // Add system prompt bubble
+      const hist = JSON.parse(localStorage.getItem(`chat_history_${currentUser}`) || "[]");
+      hist.push({
+        sender: "system",
+        text: "🤖 您已主动退出人工服务通道。 LZJPro 智能 AI 已重新接管服务，您可继续通过对话向我提问。",
+        time: "现在"
+      });
+      localStorage.setItem(`chat_history_${currentUser}`, JSON.stringify(hist));
+
+      writeLog("CSR_RELEASE", `用户 [${currentUser}] 主动退出人工直连接管服务。重归 AI 托管状态。`);
+      triggerSMSBroadcast(`🤖 [人工退出] 用户 [${currentUser}] 已主动断开了与人工席位的直连，会话由 AI 智能自动托管。`);
+
+      syncAndRenderFullUI();
+    }
+
+    function handleUserTransferToggle() {
+      const user = localStorage.getItem("current_user_id") || "业主张先生";
+      const isAgentActive = localStorage.getItem(`status_agent_active_${user}`) === "true";
+      const isTransferRequested = localStorage.getItem(`status_transfer_requested_${user}`) === "true";
+
+      if (isAgentActive || isTransferRequested) {
+        exitHumanService();
+      } else {
+        requestHumanTransfer();
+      }
+    }
+
     function takeoverUserSession(userId) {
       localStorage.setItem(`status_agent_active_${userId}`, "true");
       localStorage.setItem(`status_transfer_requested_${userId}`, "false"); // clear pending
@@ -1941,6 +1973,26 @@
         else activeBanner.classList.add("hidden");
       }
 
+      // 2.5 Update user transfer button status
+      const userTransferBtn = document.getElementById("btn-user-transfer");
+      if (userTransferBtn) {
+        if (isAgentActive || isTransferRequested) {
+          userTransferBtn.className = "h-8 px-2.5 rounded-xl bg-gradient-to-tr from-rose-600 to-red-500 hover:brightness-110 text-white flex items-center justify-center gap-1 transition-all active:scale-95 shrink-0 min-w-[#80px] text-center";
+          userTransferBtn.title = "退出人工服务通道，交回给 AI";
+          userTransferBtn.innerHTML = `
+            <i class="fa-solid fa-right-from-bracket text-[10px]"></i>
+            <span class="text-[9.5px] font-semibold">退出人工</span>
+          `;
+        } else {
+          userTransferBtn.className = "h-8 px-2.5 rounded-xl bg-gradient-to-tr from-amber-600 to-orange-500 hover:brightness-110 text-white flex items-center justify-center gap-1 transition-all active:scale-95 shrink-0 min-w-[#70px] text-center";
+          userTransferBtn.title = "一键接入人工坐席保护";
+          userTransferBtn.innerHTML = `
+            <i class="fa-solid fa-headset text-xs"></i>
+            <span class="text-[9.5px] font-semibold">转人工</span>
+          `;
+        }
+      }
+
       // 3. Update Admin Console Panel Titles
       const chattingName = document.getElementById("active-chatting-name");
       const chattingEscrow = document.getElementById("active-chatting-escrow");
@@ -2077,8 +2129,8 @@
         if (e.key === "Enter") submitAgentMessage();
       });
 
-      // Human transfer requested click
-      safeBindClick("btn-user-transfer", () => requestHumanTransfer());
+      // Human transfer requested click / toggle exit
+      safeBindClick("btn-user-transfer", () => handleUserTransferToggle());
 
       // Run default rendering to map everything smoothly on load
       syncAndRenderFullUI();
